@@ -332,6 +332,11 @@ Board pins wired for the LSM6DSV16X: 1 MISO, 2 GND, 3 GND, 4 INT, 5 +3.3V, 6 GND
   (ST part also has no CLKIN); just don't drive a clock on GPIO15 in firmware. Aligns with the
   Rev 2 "drop CLKIN" plan.
 - All other pins (SPI 1/12/13/14, VDD 8 @1.8V, VDDIO 5 @3.3V, INT1 4, GND 6/7, NC 10/11) match 1:1.
+- **Firmware follows the swap (batch-1 review, 2026-08-06).** Bosch's sensing-axis orientation
+  differs from ST's, so the Betaflight gyro alignment of the target must be re-derived from the
+  BMI270 axes, or the craft flies wrong. The BMI270 also needs its ~8 kB config blob burst-written
+  at every boot; Betaflight's BMI270 driver does this. Gyro ODR 6.4 kHz against 7.68 kHz is
+  irrelevant at Betaflight's 3.2 kHz loop.
 
 ## 8. Verification state
 
