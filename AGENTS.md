@@ -101,29 +101,21 @@ exist here.
 
 ## Firmware
 
-[Betaflight](https://github.com/betaflight/betaflight) against a custom target:
-`BOARD_NAME = OPENFC_LITE_MINI_RP2350A`, `MANUFACTURER_ID = OPDR`. The prebuilt
-uf2 is `firmware/OpenFC-Lite-Mini-<rev>_*.uf2`, one per hardware revision; older
-images are in `firmware/archive/`. First flash: hold the boot button, plug in
-USB-C, copy the uf2 onto the RP2350 UF2 drive. Later updates: CLI `bl rom`, then
-the same copy.
+[Betaflight](https://github.com/betaflight/betaflight), target
+`BOARD_NAME = OPENFC_LITE_MINI_RP2350A`, `MANUFACTURER_ID = OPDR`. The image for rev3.3 is
+`firmware/OpenFC-Lite-Mini-rev3.3_betaflight_2026.6.3-f5f05a4_cfg-673b338_OPENFC_LITE_MINI_RP2350A.uf2`, sha256 `d489c7a7f2aca037af8bce38565ba8daab54338bbd73aadcc2047e39e1eedf53`; older images are in
+`firmware/archive/`.
 
-The current rev3.3 image is Betaflight master `d593400` plus
-betaflight/betaflight#15900 (`LED_STRIP_INVERTED`; built from `0b1c266`, kept as
-tag `openfc-lite-mini-rev3.3-2026-10-25` in OpenDrone-hw/betaflight, same tree as
-the PR head), with the config from
-OpenDrone-hw/betaflight-config `opfc-targets` `9eada21`; sha256
-`555f9ff49a374a0531c7d90cfb5ea4abee7dc82d7e3092c5bba98b667241660a`. The
-config puts the LED strip on PIO1: on the default PIO2 the FB OSD program
-(31 of 32 instructions) no longer fits next to it and the OSD stays blank.
-The LED pad is driven through Q6 (N-FET, 2.4k to 5 V), which inverts the
-signal, hence `LED_STRIP_INVERTED`.
+Betaflight 2026.6.3 (`2026.6-maintenance`) plus the PICO fixes already merged on master (#15787, #15788, #15900, #15901, #15967) and the BMI270 half of #15971: OpenDrone-hw/betaflight branch `opendrone/2026.6`, commit `f5f05a4`; what each adds and how it was tested is in `OPENDRONE.md` there. Target files: OpenDrone-hw/betaflight-config branch `opendrone/openfc-targets`, commit `673b338`, folder `configs/OPDR/`. Build options `USE_MAG USE_BARO`; keep them, because a build with other options resets every setting.
 
-Updates use the image in `firmware/`. Upstream pull requests:
-betaflight/betaflight#15900 (`LED_STRIP_INVERTED`), betaflight/betaflight#15901
-(a receive-only PIO UART claims one PIO state machine, not two) and
-betaflight/config#1242 (this target, manufacturer `OPDR`; it also sets
-`MSP_DISPLAYPORT_UART SERIAL_PORT_UART0`, which the image above does not have).
+First flash: hold the boot button, plug in USB-C, copy the uf2 onto the RP2350
+UF2 drive. Later updates: CLI `diff all` and keep the text, CLI `bl rom`, the
+same copy, then paste the diff back and `save`.
+
+The LED strip runs on PIO1: on the default PIO2 the FB OSD program (31 of 32
+instructions) no longer fits next to it and the OSD stays blank. The LED pad is
+driven through Q6 (N-FET, 2.4k to 5 V), which inverts the signal, hence
+`ENABLE_LED_STRIP_INVERSION`.
 
 Bench debugging notes:
 
