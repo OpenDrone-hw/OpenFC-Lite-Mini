@@ -41,22 +41,19 @@ Technical write-up, part list and layout constraints: [AGENTS.md](AGENTS.md).
 
 ## Firmware
 
-Betaflight, target `OPENFC_LITE_MINI_RP2350A`. The current image is in
-[`firmware/`](firmware/); older ones are in `firmware/archive/`.
+Betaflight 2026.6.3, target `OPENFC_LITE_MINI_RP2350A`. The image is in
+[`firmware/`](firmware/); older ones are in `firmware/archive/`. How it is
+built and tested: `OPENDRONE.md` in
+[OpenDrone-hw/betaflight](https://github.com/OpenDrone-hw/betaflight/blob/opendrone/2026.6/OPENDRONE.md),
+branch `opendrone/2026.6`.
 
-Boards flashed before 2026-10-25 show no analog OSD while the LED strip
-feature is on, and a WS2812 strip on the LED pad shows wrong colours. The
-current image fixes both. To update:
+To update:
 
-1. In Betaflight Configurator, CLI tab: run `diff all` and save the output.
+1. In the Betaflight App, CLI tab: run `diff all` and save the output.
 2. Run `bl rom`. The board reboots as a USB drive named `RP2350`.
 3. Copy the `.uf2` from `firmware/` onto that drive. The board restarts on
    its own.
-4. Reconnect and check your settings; paste the saved `diff all` back if
-   anything is missing.
-
-Without updating, `feature -LED_STRIP` then `save` in the CLI brings the
-OSD back (the LED strip is then off).
+4. Reconnect, paste the saved `diff all` into the CLI and run `save`.
 
 ## In the line
 
