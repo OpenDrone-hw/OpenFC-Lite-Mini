@@ -41,19 +41,39 @@ Technical write-up, part list and layout constraints: [AGENTS.md](AGENTS.md).
 
 ## Firmware
 
-Betaflight 2026.6.3, target `OPENFC_LITE_MINI` (manufacturer `ODRO`). Boards flashed before 3 December 2026 report `OPENFC_LITE_MINI_RP2350A`: the same firmware under its earlier name. The image is in
-[`firmware/`](firmware/); older ones are in `firmware/archive/`. How it is
-built and tested: `OPENDRONE.md` in
-[OpenDrone-hw/betaflight](https://github.com/OpenDrone-hw/betaflight/blob/opendrone/2026.6/OPENDRONE.md),
-branch `opendrone/2026.6`.
+The [Betaflight target](https://github.com/betaflight/config/tree/master/configs/ODRO/OPENFC_LITE_MINI)
+for the Mini is `OPENFC_LITE_MINI` (`ODRO`). Use the [rev3.3 UF2](firmware/OpenFC-Lite-Mini-rev3.3_betaflight_2026.6.3-d6939ca_cfg-3b9d568_OPENFC_LITE_MINI.uf2)
+for Betaflight 2026.6.3.
 
-To update:
+If your board reports `OPENFC_LITE_MINI_RP2350A` (`OPDR`), it uses the earlier
+target name. The [archived 2026.6.3 build](firmware/archive/OpenFC-Lite-Mini-rev3.3_betaflight_2026.6.3-f5f05a4_cfg-673b338_OPENFC_LITE_MINI_RP2350A.uf2)
+and the ODRO build use the same 30 GPIO assignments. Their UF2 files differ.
+See the [build and test notes](https://github.com/OpenDrone-hw/betaflight/blob/opendrone/2026.6/OPENDRONE.md).
 
-1. In the Betaflight App, CLI tab: run `diff all` and save the output.
+### Updating
+
+1. In the Betaflight App, open the CLI, run `diff all` and save the output.
 2. Run `bl rom`. The board reboots as a USB drive named `RP2350`.
 3. Copy the `.uf2` from `firmware/` onto that drive. The board restarts on
    its own.
-4. Reconnect, paste the saved `diff all` into the CLI and run `save`.
+4. Reconnect and review the saved settings. When moving from OPDR to ODRO,
+   skip the old `board_name` and `manufacturer_id` lines. Restore your settings
+   in the CLI and run `save`.
+
+The `boot` button is beside the processor on the [front](images/front.png),
+opposite the USB-C port.
+
+## Connectors
+
+In the [back view](images/back.png), the microSD slot is on the left and
+USB-C is on the right. TX and RX are named from the controller's side.
+
+- **P1** is the upper eight-pin socket. From right to left, pins 1–8 are
+  battery, ground, current sense, telemetry, M1, M2, M3 and M4.
+  Pin 4 shares the `RP0` pad.
+- **U8** is the lower six-pin socket. From left to right, pins 1–6 are
+  switched 10 V, ground, TX0, RX0, ground and RX1.
+  Pin 6 shares the `RX1` pad.
 
 ## In the line
 

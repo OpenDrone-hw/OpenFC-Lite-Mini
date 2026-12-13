@@ -1,16 +1,5 @@
 #!/usr/bin/env python3
-"""OpenFC Lite 20x20 design audit.
-
-Exports the schematic netlist with kicad-cli and writes a part, GPIO and
-Betaflight-guideline report to hardware/tools/design_audit.md (not tracked).
-Nothing is hardcoded per revision: the MCU, IMU and microSD slot are found by
-value or footprint, and the GPIO functions are read from the GPIO map table in
-AGENTS.md, so the report checks the schematic against that table.
-
-  python3 hardware/tools/audit_design.py [--kicad-cli PATH]
-
-Exit status 1 when a check fails.
-"""
+"""Check the OpenFC Lite 20x20 schematic and optionally a Betaflight config.h."""
 
 from __future__ import annotations
 
@@ -21,13 +10,13 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 HW = Path(__file__).resolve().parents[1]
 REPO = HW.parent
 SCH = HW / "OpenFC.kicad_sch"
 AGENTS = REPO / "AGENTS.md"
-OUT = HW / "tools" / "design_audit.md"
 MAC_CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
 
 PASSIVE = re.compile(r"^(R|C|L|FB|TP)\d")
@@ -36,60 +25,34 @@ RAIL_33 = re.compile(r"(^|/)\+?3(\.3|V3)V?$", re.I)
 
 # ---------- netlist ----------
 
-def parse_sexpr(text: str):
-    tokens = re.findall(r'\(|\)|"(?:[^"\\]|\\.)*"|[^\s()"]+', text)
-    stack, cur = [], []
-    for t in tokens:
-        if t == "(":
-            stack.append(cur)
-            cur = []
-        elif t == ")":
-            done = cur
-            cur = stack.pop()
-            cur.append(done)
-        else:
-            cur.append(t[1:-1].replace('\\"', '"') if t.startswith('"') else t)
-    return cur[0]
-
-
-def children(node, key):
-    return [c for c in node if isinstance(c, list) and c and c[0] == key]
-
-
-def value(node, key, default=""):
-    for c in children(node, key):
-        return c[1] if len(c) > 1 and isinstance(c[1], str) else default
-    return default
-
-
 def export_netlist(cli: str):
     with tempfile.TemporaryDirectory() as tmp:
-        out = Path(tmp) / "board.net"
-        subprocess.run([cli, "sch", "export", "netlist", "--format", "kicadsexpr",
-                        "-o", str(out), str(SCH)], check=True, capture_output=True)
-        root = parse_sexpr(out.read_text())
+        out = Path(tmp) / "board.xml"
+        subprocess.run([cli, "sch", "export", "netlist", "--format", "kicadxml",
+                        "-o", str(out), str(SCH)], check=True, stdout=sys.stderr)
+        root = ET.parse(out)
 
     parts = {}
-    for comp in children(children(root, "components")[0], "comp"):
-        props = {value(p, "name"): value(p, "value") for p in children(comp, "property")}
-        sheet = ""
-        for sp in children(comp, "sheetpath"):
-            sheet = value(sp, "names").strip("/") or "root"
-        parts[value(comp, "ref")] = {
-            "value": value(comp, "value"),
-            "footprint": value(comp, "footprint").split(":")[-1],
+    for comp in root.findall("./components/comp"):
+        props = {p.get("name"): p.get("value", "") for p in comp.findall("property")}
+        # The J-series solder pads are DNP but still carry signals.
+        if "exclude_from_board" in props or ("dnp" in props and PASSIVE.match(comp.get("ref"))):
+            continue
+        parts[comp.get("ref")] = {
+            "value": comp.findtext("value", ""),
+            "footprint": comp.findtext("footprint", "").split(":")[-1],
             "mpn": props.get("MPN", ""),
             "lcsc": props.get("LCSC", ""),
             "dnp": "dnp" in props,
-            "sheet": sheet,
+            "sheet": comp.find("sheetpath").get("names").strip("/") or "root",
         }
 
     nets = {}       # net name -> [(ref, pin, function)]
     pin_net = collections.defaultdict(dict)  # ref -> pin -> net
-    for net in children(children(root, "nets")[0], "net"):
-        name = value(net, "name")
-        nodes = [(value(n, "ref"), value(n, "pin"), value(n, "pinfunction"))
-                 for n in children(net, "node")]
+    for net in root.findall("./nets/net"):
+        name = net.get("name")
+        nodes = [(n.get("ref"), n.get("pin"), n.get("pinfunction", ""))
+                 for n in net.findall("node") if n.get("ref") in parts]
         nets[name] = nodes
         for ref, pin, _ in nodes:
             pin_net[ref][pin] = name
@@ -113,8 +76,47 @@ def documented_gpio():
             a, _, b = part.strip().partition("-")
             nums += range(int(a), int(b or a) + 1)
         for n in nums:
+            if n in doc:
+                sys.exit(f"Duplicate GPIO{n} in AGENTS.md")
             doc[n] = cells[1]
     return doc
+
+
+def target_pins(path):
+    """Read literal pin assignments from a flat Mini target header."""
+    text = re.sub(r"/\*.*?\*/|//[^\n]*", " ", path.read_text(), flags=re.S)
+    if re.search(r"^\s*#\s*(if|include|undef)", text, re.M):
+        sys.exit("Expected a flat config.h with literal pin definitions")
+    defines = {}
+    for name, value in re.findall(r"^[ \t]*#[ \t]*define[ \t]+(\w+)\b(.*)$", text, re.M):
+        if name in defines:
+            sys.exit(f"Duplicate definition of {name}")
+        defines[name] = value.strip()
+    identity = (defines.get("MANUFACTURER_ID"), defines.get("BOARD_NAME"))
+    if defines.get("FC_TARGET_MCU") != "RP2350A" or identity not in {
+        ("ODRO", "OPENFC_LITE_MINI"), ("OPDR", "OPENFC_LITE_MINI_RP2350A")
+    }:
+        sys.exit("Expected ODRO OPENFC_LITE_MINI or OPDR OPENFC_LITE_MINI_RP2350A on RP2350A")
+    pins = {}
+    for name, value in defines.items():
+        if name.endswith("_PIN"):
+            if not re.fullmatch(r"PA\d+", value):
+                sys.exit(f"Expected a literal PA pin for {name}, found {value!r}")
+            pins[name[:-4]] = int(value[2:])
+    return " ".join(identity), pins
+
+
+def signal(net):
+    """Translate KiCad signal names into the target's pin names."""
+    name = net.rsplit("/", 1)[-1].replace(".", "_")
+    if re.fullmatch(r"M[1-4]", name):
+        return "MOTOR" + name[1]
+    aliases = {
+        "GYRO_INT": "GYRO_1_EXTI", "CS": "GYRO_1_CS", "FLASH_CS": "SDCARD_SPI_CS",
+        "PU0RX": "PIOUART0_RX", "U1RX": "UART1_RX", "LED_STRIP_L": "LED_STRIP",
+        "10V_ENABLE": "PINIO1", "ESC_CURR": "ADC_CURR",
+    }
+    return aliases.get(name, name.replace("_MOSI", "_SDO").replace("_MISO", "_SDI"))
 
 
 # ---------- helpers ----------
@@ -128,7 +130,7 @@ def md_table(headers, rows):
 def two_pin_partner(pin_net, ref, net):
     """For a two-pin part on `net`, the net on its other pin."""
     others = [n for n in pin_net[ref].values() if n != net]
-    return others[0] if len(pin_net[ref]) == 2 and others else None
+    return others[0] if len(pin_net[ref]) == 2 and len(others) == 1 else None
 
 
 def caps_to_gnd(nets, pin_net, net):
@@ -149,20 +151,22 @@ def find_ref(parts, pattern, field="value"):
 # ---------- audit ----------
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--kicad-cli", default=shutil.which("kicad-cli") or MAC_CLI)
+    ap.add_argument("--target", type=Path, metavar="config.h", help="compare literal Betaflight pin assignments")
     args = ap.parse_args()
 
+    target = target_pins(args.target) if args.target else None
     parts, nets, pin_net = export_netlist(args.kicad_cli)
     doc = documented_gpio()
     lines, findings = [], []
     W = lines.append
 
-    mcu = find_ref(parts, r"RP235")
+    mcu = find_ref(parts, r"^RP235[04]A")
     imu = find_ref(parts, r"BMI2|ICM-?4|LSM6")
     sd = find_ref(parts, r"TF-|micro ?SD")
     if not mcu:
-        sys.exit("no RP235x found in the schematic")
+        sys.exit("no RP235xA found in the schematic")
 
     W("# OpenFC Lite 20x20 design audit\n")
     W(f"Netlist exported from `{SCH.name}` with kicad-cli. MCU {mcu} ({parts[mcu]['value']}), "
@@ -182,27 +186,25 @@ def main():
     W("\nPassives: " + ", ".join(f"{n} {k}" for k, n in sorted(counts.items())) + ".\n")
 
     # 2. GPIO map against AGENTS.md
-    W("## 2. GPIO map: schematic against AGENTS.md\n")
-    wired = {}
-    for pin, net in pin_net[mcu].items():
-        for r, p, func in nets[net]:
-            if r == mcu and p == pin:
-                m = re.match(r"GPIO(\d+)", func)
-                if m:
-                    wired[int(m.group(1))] = net
+    W("## 2. GPIO map\n")
+    wired = {int(match[1]): net for net, nodes in nets.items() for ref, _, func in nodes
+             if ref == mcu and (match := re.match(r"GPIO(\d+)", func))}
+    observed = {}
     rows = []
-    for g in sorted(set(wired) | set(doc)):
+    for g in sorted(set(range(30)) | wired.keys() | doc.keys()):
         net = wired.get(g, "")
         others = sorted({r for r, _, _ in nets.get(net, []) if r != mcu})
-        status = "ok"
         if g not in doc:
-            status = "**not in AGENTS.md**"
-        elif not net or net.startswith("unconnected"):
-            status = "**documented, not wired**"
-        rows.append([g, doc.get(g, "-"), net or "-", ", ".join(others) or "-", status])
-        if status != "ok":
-            findings.append(("MED", f"GPIO{g}: {status.strip('*')}"))
-    W(md_table(["GPIO", "AGENTS.md function", "Net", "Other refs on net", "Status"], rows))
+            findings.append(("MED", f"GPIO{g} missing from AGENTS.md"))
+        role = signal(net)
+        if not others:
+            findings.append(("HIGH", f"GPIO{g} has no connection to another board reference"))
+        elif role in observed:
+            findings.append(("HIGH", f"{role} on both GPIO{observed[role]} and GPIO{g}"))
+        else:
+            observed[role] = g
+        rows.append([g, doc.get(g, "-"), net or "-", ", ".join(others) or "-"])
+    W(md_table(["GPIO", "AGENTS.md function", "Net", "Other refs on net"], rows))
     W("")
 
     # 3. Rails
@@ -216,41 +218,51 @@ def main():
 
     # 4. Betaflight manufacturer guideline checks
     W("## 4. Checks\n")
-    adc = {g: wired[g] for g in (26, 27, 28, 29) if g in wired}
-    for g, net in adc.items():
-        if "ADC" in doc.get(g, "") and not caps_to_gnd(nets, pin_net, net):
-            findings.append(("HIGH", f"ADC input GPIO{g} `{net}` has no capacitor to GND"))
+    if target is not None:
+        identity, pins = target
+        W(f"Compared {len(pins)} literal pin definitions in `{identity}` with the schematic.\n")
+        for role in sorted(pins.keys() | observed.keys()):
+            if pins.get(role) != observed.get(role):
+                findings.append(("HIGH", f"{role}_PIN: target GPIO {pins.get(role, '–')}, "
+                                         f"schematic GPIO {observed.get(role, '–')}"))
+    else:
+        W("No firmware target supplied. Add `--target path/to/config.h` to compare pin assignments.\n")
 
-    def cs_net(func_word):
-        for g, f in doc.items():
-            if func_word in f and "CS" in f:
-                names = re.search(r"SPI\d ([A-Z/]+)", f)
-                if names and g in wired:
-                    order = names.group(1).split("/")
-                    first = min(k for k, v in doc.items() if v == f)
-                    if order[g - first] == "CS":
-                        return g, wired[g]
-        return None, None
+    for ref, expected in {
+        "P1": "+BATT GND CURRENT PIOUART0_RX MOTOR1 MOTOR2 MOTOR3 MOTOR4",
+        "U8": "+10V GND UART0_TX UART0_RX GND UART1_RX",
+    }.items():
+        for pin, role in enumerate(expected.split(), 1):
+            actual = signal(pin_net[ref].get(str(pin), ""))
+            if actual != role:
+                findings.append(("HIGH", f"{ref}.{pin} expected {role}, found {actual or 'open'}"))
 
-    for what in ("IMU", "microSD"):
-        g, net = cs_net(what)
-        if net is None:
-            findings.append(("MED", f"no {what} CS found from the AGENTS.md GPIO map"))
-        elif not pullup_33(nets, pin_net, net):
-            findings.append(("HIGH", f"{what} CS GPIO{g} `{net}` has no pull-up to 3.3 V"))
+    current = wired.get(28)
+    if not any(two_pin_partner(pin_net, r, current) == pin_net["P1"].get("3")
+               for r, _, _ in nets.get(current, []) if r.startswith("R") and parts[r]["value"] == "1k"):
+        findings.append(("HIGH", "P1.3 has no 1 kΩ path to GPIO28"))
 
-    for g, f in doc.items():
-        if "I2C" in f and g in wired and not pullup_33(nets, pin_net, wired[g]):
-            findings.append(("MED", f"I2C GPIO{g} `{wired[g]}` has no pull-up to 3.3 V"))
+    for g in (28, 29):
+        caps = caps_to_gnd(nets, pin_net, wired.get(g))
+        if not any(parts[r]["value"] == "100n" for r in caps):
+            findings.append(("HIGH", f"ADC input GPIO{g} has no 100 nF capacitor to GND"))
+
+    for role in ("GYRO_1_CS", "SDCARD_SPI_CS", "I2C0_SDA", "I2C0_SCL"):
+        g = observed.get(role)
+        if g is None:
+            findings.append(("MED", f"No GPIO for {role}"))
+        elif not pullup_33(nets, pin_net, wired[g]):
+            severity = "MED" if role.startswith("I2C") else "HIGH"
+            findings.append((severity, f"{role} GPIO{g} has no pull-up to 3.3 V"))
 
     run = [n for p, n in pin_net[mcu].items()
            if any(r == mcu and pp == p and f.upper().startswith("RUN") for r, pp, f in nets[n])]
     if not run or not (RAIL_33.search(run[0]) or pullup_33(nets, pin_net, run[0])):
         findings.append(("HIGH", "RUN is neither tied to nor pulled up to 3.3 V"))
 
-    led_g = next((g for g, f in doc.items() if "Status LED" in f), None)
-    if led_g is None or led_g not in wired:
-        findings.append(("MED", "no status LED GPIO in AGENTS.md or not wired"))
+    led_g = observed.get("LED0")
+    if led_g is None:
+        findings.append(("MED", "No GPIO for the status LED"))
     else:
         leds, seen, frontier = set(), set(), [wired[led_g]]
         while frontier:  # follow series resistors from the GPIO to the LED
@@ -265,19 +277,18 @@ def main():
                         frontier.append(partner)
         leds = sorted(leds)
         blue = [r for r in leds if re.search(r"blue|blu", parts[r]["value"] + parts[r]["mpn"], re.I)]
-        W(f"Status LED on GPIO{led_g}: {', '.join(f'{r} ({parts[r]['value']})' for r in leds) or 'none'}.\n")
+        names = ", ".join(f"{r} ({parts[r]['value']})" for r in leds)
+        W(f"Status LED on GPIO{led_g}: {names or 'none'}.\n")
         if not blue:
             findings.append(("MED", f"status LED on GPIO{led_g} is not marked blue in its value or MPN"))
 
-    W(md_table(["Severity", "Finding"], findings) if findings else "All checks pass.")
-    W("")
-
-    OUT.write_text("\n".join(lines) + "\n")
-    print(f"Wrote {OUT.relative_to(REPO)}: {len(findings)} finding(s)")
-    for sev, msg in findings:
-        print(f"  {sev}: {msg}")
+    W(md_table(["Severity", "Finding"], findings) if findings else "No findings.")
+    print("\n".join(lines))
     return 1 if findings else 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except (OSError, ET.ParseError, subprocess.CalledProcessError) as error:
+        sys.exit(str(error))

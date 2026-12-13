@@ -41,7 +41,7 @@ reverse-polarity protection.
 | Function | Ref | Part | LCSC | Note |
 |---|---|---|---|---|
 | MCU | U10 | RP2354A, QFN-60 | C41378174 | 12 MHz crystal X1, 3.3 uH buck |
-| IMU | U9 | BMI270 | C2836813 | multi-source land pattern, note below |
+| IMU | U9 | BMI270 | C2836813 | SPI1, INT1 on GPIO9 |
 | 10 V buck | U3 | LMR51430YFDDCR | C5219261 | 3 A, switched rail |
 | 5 V buck | U4 | LMR51430YFDDCR | C5219261 | 3 A, always on |
 | 3.3 V LDO | U7 | LP5912-3.3DRVR | C524780 | 500 mA, fed from +4v5 |
@@ -52,18 +52,18 @@ reverse-polarity protection.
 | OSD pixel switch | U18 | SN74LVC1G3157DTBR | C2673087 | SPDT analog switch |
 | microSD slot | Card1 | TF-021B-H265 | C498185 | smaller footprint |
 
-The IMU land pattern is LGA-14 3.0 x 2.5 mm with pads 2 and 3 grounded and 10 and
-11 unconnected, electrically safe for Bosch BMI2xx, TDK ICM-4xxxx and ST LSM6D
-parts alike: swapping the IMU is not a layout change. Pad 9 (INT2 on the BMI270,
-CLKIN on TDK parts) dead-ends on the `imu` sheet, so a TDK part runs without clock sync.
+U9 uses a 3.0 × 2.5 mm LGA-14 footprint. Pads 2 and 3 are grounded, 10 and
+11 are unconnected and pad 9 (BMI270 INT2) is the only pin on `/IMU/CLKIN`.
+The target also enables the ICM-42688-P driver. Check the pinout, supplies and
+orientation separately for any substitute.
 
 ## Connectors and I/O
 
-| Connector | Ref | Part | Function |
-|---|---|---|---|
-| ESC, 8-pin JST SH | P1 | SM08B-SRSS-TB, C160407 | 1 +BATT, 2 GND, 3 current sense, 4 ESC telemetry (PIO UART RX), 5-8 PWM-capable I/O. Using betaflight standard. |
-| VTX, 6-pin JST SH | U8 | SM06B-SRSS-TB, C160405 | 1 +10V, 2 GND, 3 UART0 TX, 4 UART0 RX, 5 GND, 6 UART1 RX |
-| USB-C | USB1 | 16-pin Type-C | Configuration and flashing, USB full speed |
+| Connector | Part and contacts |
+|---|---|
+| P1, ESC | 8-pin JST SH, SM08B-SRSS-TB (C160407). 1 +BATT, 2 GND, 3 current sense, 4 telemetry (RP0), 5–8 M1–M4 (GPIO25 down to GPIO22) |
+| U8, VTX | 6-pin JST SH, SM06B-SRSS-TB (C160405). 1 switched +10V, 2 GND, 3 UART0 TX, 4 UART0 RX, 5 GND, 6 UART1 RX (RX1) |
+| USB1 | 16-pin USB-C, full speed, for configuration and flashing |
 
 Everything else is solder pads (`pads` sheet).
 
@@ -72,16 +72,16 @@ Everything else is solder pads (`pads` sheet).
 | GPIO | Function |
 |---|---|
 | 0, 1 | UART0 TX/RX, VTX connector |
-| 2, 3 | PIO UART TX/RX; RX doubles as ESC telemetry on P1 pin 4 |
+| 2, 3 | PIO UART0 TX/RX, RP0 shares P1 pin 4 |
 | 4, 5 | I2C0 SDA/SCL, pulled up to 3.3 V |
-| 6, 7 | UART1 TX/RX, receiver; SBUS inversion at the IO mux in firmware |
-| 8 | LED strip |
+| 6, 7 | UART1 TX/RX, RX1 shares U8 pin 6. Firmware handles SBUS inversion at the IO mux. |
+| 8 | LED strip through Q6, inverted |
 | 9 | IMU interrupt |
 | 10-13 | SPI1 SCK/MOSI/MISO/CS, IMU |
 | 14-16 | OSD_W, OSD_EN, OSD_SYNC |
 | 17 | Beeper, low-side N-FET |
 | 18-21 | SPI0 SCK/MOSI/MISO/CS, microSD |
-| 22-25 | PWM-capable I/O on the 8-pin connector (Betaflight target: DShot, reverse order) |
+| 22-25 | M4/M3/M2/M1, PWM-capable I/O used for DShot |
 | 26 | Status LED, blue |
 | 27 | 10V_ENABLE (PINIO) |
 | 28, 29 | ADC2 ESC current through a 1 k + 100 nF RC, ADC3 battery voltage through a 100 k / 10 k divider with 100 nF |
@@ -101,16 +101,22 @@ exist here.
 
 ## Firmware
 
-[Betaflight](https://github.com/betaflight/betaflight), target
-`BOARD_NAME = OPENFC_LITE_MINI`, `MANUFACTURER_ID = ODRO`. The image for rev3.3 is
-`firmware/OpenFC-Lite-Mini-rev3.3_betaflight_2026.6.3-d6939ca_cfg-3b9d568_OPENFC_LITE_MINI.uf2`, sha256 `fa3d607f5fa90932e33db4090d8965c1a3cdc7d9d88f2b7744a75107ae22cca9`; older images are in
-`firmware/archive/`.
+The [rev3.3 UF2](README.md#firmware) uses Betaflight 2026.6.3, target
+`ODRO OPENFC_LITE_MINI`. The MCU target is `RP2350A` for the fitted RP2354A.
+SHA-256 `fa3d607f5fa90932e33db4090d8965c1a3cdc7d9d88f2b7744a75107ae22cca9`.
 
-Betaflight 2026.6.3 (`2026.6-maintenance`) plus the PICO fixes already merged on master (#15787, #15788, #15900, #15901, #15967) and the BMI270 half of #15971: OpenDrone-hw/betaflight branch `opendrone/2026.6`, commit `d6939ca` (code as `f5f05a4`, the commit the two test builds flew; the later commit only adds `OPENDRONE.md`); what each adds and how it was tested is in `OPENDRONE.md` there. Target files: OpenDrone-hw/betaflight-config branch `odro-openfc-lite`, commit `3b9d568`, folder `configs/ODRO/` (as `673b338` on `opendrone/openfc-targets` with the manufacturer ID and board names of the upstream PR). Build options `USE_MAG USE_BARO`; keep them, because a build with other options resets every setting.
+- Firmware source [d6939ca](https://github.com/OpenDrone-hw/betaflight/tree/d6939ca84d12bfe4b0f56fbb3495af1af1c97d0f)
+  differs from the earlier `f5f05a4` only in `OPENDRONE.md`. The [build notes](https://github.com/OpenDrone-hw/betaflight/blob/opendrone/2026.6/OPENDRONE.md)
+  cover the PICO fixes and BMI270 alignment backport. Keep `USE_MAG USE_BARO`
+  for settings compatibility.
+- Target [3b9d568](https://github.com/OpenDrone-hw/betaflight-config/blob/3b9d568418e1f9f9987ab29de2426f628fd30091/configs/ODRO/OPENFC_LITE_MINI/config.h)
+  retains all 30 GPIO assignments from the OPDR target `673b338`.
+  [Upstream #1284](https://github.com/betaflight/config/pull/1284) also
+  defines `BOX_USER1_NAME` as `VTX POWER`.
 
-First flash: hold the boot button, plug in USB-C, copy the uf2 onto the RP2350
-UF2 drive. Later updates: CLI `diff all` and keep the text, CLI `bl rom`, the
-same copy, then paste the diff back and `save`.
+For a first flash, hold the boot button while connecting USB-C, then copy
+the UF2 to the RP2350 drive. See [Updating](README.md#updating) for backups
+and the OPDR to ODRO transition.
 
 The LED strip runs on PIO1: on the default PIO2 the FB OSD program (31 of 32
 instructions) no longer fits next to it and the OSD stays blank. The LED pad is
@@ -140,7 +146,7 @@ Bench debugging notes:
 | Maintainer | @Just4Stan (Discord: juststan_) |
 | KiCad project | `hardware/OpenFC.kicad_pro` |
 | Root schematic | `hardware/OpenFC.kicad_sch` plus sub-sheets `rp2350a`, `power`, `imu`, `osd`, `blackbox`, `pads` |
-| Board | `hardware/OpenFC.kicad_pcb`, 6 layers, 1.6 mm |
+| Board | `hardware/OpenFC.kicad_pcb`, 6 layers, 1.0 mm KiCad model, 1.6 mm nominal PCB |
 | Design rules | `hardware/OpenFC.kicad_dru`, canonical block, no board-specific rules |
 
 **The project is called `OpenFC` here and in [OpenFC Lite 30x30](https://github.com/OpenDrone-hw/OpenFC-Lite)**,
@@ -177,7 +183,7 @@ The [Board rules](#board-rules) at the end of this file apply, a CI-checked copy
 
 - Render the board for the README: `$KPY <hardware-tooling>/hardware/kicad/render_board.py hardware/OpenFC.kicad_pcb --outdir images`, KiCad closed.
 - Fill MPN and Manufacturer fields from the LCSC numbers: `python3 hardware/tools/add_mpn_fields.py` (dry run; `--write` saves through kicad-skip, which cannot round-trip KiCad 10 schematics, so do not use `--write`).
-- Audit the schematic against this file: `python3 hardware/tools/audit_design.py` exports the netlist with kicad-cli, checks every MCU GPIO against the GPIO map above, ADC filter capacitors, SPI CS and I2C pull-ups, RUN and the blue status LED, and writes `hardware/tools/design_audit.md` (not committed); exit status 1 on a finding.
+- `python3 hardware/tools/audit_design.py` prints the netlist audit for GPIO coverage, P1, U8, ADC filters, pull-ups, RUN and the status LED. Add `--target path/to/config.h` to compare the Mini target ID and literal pin assignments with the schematic. A finding returns exit status 1.
 
 ## Board rules
 
