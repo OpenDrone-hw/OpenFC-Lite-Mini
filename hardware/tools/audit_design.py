@@ -100,7 +100,7 @@ def target_pins(path):
     pins = {}
     for name, value in defines.items():
         if name.endswith("_PIN"):
-            if not re.fullmatch(r"PA\d+", value):
+            if not re.fullmatch(r"PA(?:0|[1-9][0-9]*)", value):
                 sys.exit(f"Expected a literal PA pin for {name}, found {value!r}")
             pins[name[:-4]] = int(value[2:])
     return " ".join(identity), pins
