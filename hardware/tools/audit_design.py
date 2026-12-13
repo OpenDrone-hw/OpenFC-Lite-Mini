@@ -36,7 +36,7 @@ def export_netlist(cli: str):
     for comp in root.findall("./components/comp"):
         props = {p.get("name"): p.get("value", "") for p in comp.findall("property")}
         # The J-series solder pads are DNP but still carry signals.
-        if "exclude_from_board" in props or ("dnp" in props and PASSIVE.match(comp.get("ref"))):
+        if "exclude_from_board" in props or ("dnp" in props and not comp.get("ref").startswith("J")):
             continue
         parts[comp.get("ref")] = {
             "value": comp.findtext("value", ""),
@@ -228,19 +228,34 @@ def main():
     else:
         W("No firmware target supplied. Add `--target path/to/config.h` to compare pin assignments.\n")
 
+    # Compare complete nets. Different sheets can use the same local signal name.
+    expected_nets = {role: wired[gpio] for role, gpio in observed.items()}
+    expected_nets.update({"+BATT": "+BATT", "GND": "GND", "+10V": "+10V", "CURRENT": "/PADS/CURRENT"})
     for ref, expected in {
         "P1": "+BATT GND CURRENT PIOUART0_RX MOTOR1 MOTOR2 MOTOR3 MOTOR4",
         "U8": "+10V GND UART0_TX UART0_RX GND UART1_RX",
     }.items():
         for pin, role in enumerate(expected.split(), 1):
-            actual = signal(pin_net[ref].get(str(pin), ""))
-            if actual != role:
+            actual = pin_net[ref].get(str(pin))
+            if not actual or actual != expected_nets.get(role):
                 findings.append(("HIGH", f"{ref}.{pin} expected {role}, found {actual or 'open'}"))
 
-    current = wired.get(28)
-    if not any(two_pin_partner(pin_net, r, current) == pin_net["P1"].get("3")
-               for r, _, _ in nets.get(current, []) if r.startswith("R") and parts[r]["value"] == "1k"):
-        findings.append(("HIGH", "P1.3 has no 1 kΩ path to GPIO28"))
+    for socket, pin, pad, gpio in (("P1", "4", "J44", 3), ("U8", "6", "J8", 7)):
+        if not (pin_net[socket].get(pin) == pin_net[pad].get("1") == wired.get(gpio)):
+            findings.append(("HIGH", f"{socket}.{pin}, {pad}.1 and GPIO{gpio} must share a net"))
+
+    for gpio, other, value in (
+        (28, pin_net["P1"].get("3"), "1k"),
+        (29, "+BATT", "100k"),
+        (29, "GND", "10k"),
+    ):
+        net = wired.get(gpio)
+        if not other or not any(
+            two_pin_partner(pin_net, r, net) == other
+            for r, _, _ in nets.get(net, []) if r.startswith("R") and parts[r]["value"] == value
+        ):
+            label = "P1.3" if gpio == 28 else other
+            findings.append(("HIGH", f"GPIO{gpio} has no {value} resistor to {label}"))
 
     for g in (28, 29):
         caps = caps_to_gnd(nets, pin_net, wired.get(g))
