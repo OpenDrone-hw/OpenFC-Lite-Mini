@@ -52,10 +52,12 @@ reverse-polarity protection.
 | OSD pixel switch | U18 | SN74LVC1G3157DTBR | C2673087 | SPDT analog switch |
 | microSD slot | Card1 | TF-021B-H265 | C498185 | smaller footprint |
 
-U9 uses a 3.0 × 2.5 mm LGA-14 footprint. Pads 2 and 3 are grounded, 10 and
-11 are unconnected and pad 9 (BMI270 INT2) is the only pin on `/IMU/CLKIN`.
-The target also enables the ICM-42688-P driver. Check the pinout, supplies and
-orientation separately for any substitute.
+U9 uses a shared 3.0 × 2.5 mm LGA-14 footprint. On rev3.3, pins 2 and 3
+connect to ground. For the fitted BMI270, [Bosch table 22, second footnote](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.PDF#page=135)
+specifies open or VDDIO for these unused auxiliary pins and excludes ground.
+Pins 10 and 11 are open. Pin 9 (INT2) is the only pad on `/IMU/CLKIN`.
+The target also enables the ICM-42688-P driver. Check each sensor's pin
+functions, supplies, lands and orientation separately.
 
 ## Connectors and I/O
 
