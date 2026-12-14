@@ -37,6 +37,8 @@ mounting pattern, part of the incutec OpenDrone line.
 
 * Also runs on 2S; the 10 V VTX output then follows the battery voltage instead of holding 10 V.
 
+DJI O3 or O4 together with a receiver: remove the SBUS wire (pin 6) from the DJI cable. The air unit's SBUS output shares the receiver's RX pad, so the receiver is not detected while the air unit is powered.
+
 Technical write-up, part list and layout constraints: [AGENTS.md](AGENTS.md).
 
 ## Firmware
