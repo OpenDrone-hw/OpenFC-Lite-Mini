@@ -3,10 +3,11 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
+	(descr "Abracon AOTA-B201610S3R3-101-T, land 1.0 x 1.4 mm (Abracon 1.0 x 1.6, trimmed 0.2 mm on the -y side for USB1 peg-hole clearance on the OpenFC Lite 20x20); polarity dot at pad 1")
 	(property "Reference" "REF**"
 		(at 0 -4 0)
 		(layer "F.SilkS")
-		(uuid "f8abda56-70a7-4a79-8d92-dd36d67b79c2")
+		(uuid "26020483-14db-4acd-ba86-2fe06c63ced5")
 		(effects
 			(font
 				(size 1 1)
@@ -17,7 +18,7 @@
 	(property "Value" "IND-SMD_L2.0-W1.6_AOTA-B201610S3R3-101-T"
 		(at 0 4 0)
 		(layer "F.Fab")
-		(uuid "397549fb-536b-4d71-aa6b-666f4e031238")
+		(uuid "df993ac5-63c5-462c-9be6-90923ea478ec")
 		(effects
 			(font
 				(size 1 1)
@@ -29,7 +30,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "d007d034-5ecc-4ef9-8cab-cecf5d7603da")
+		(uuid "e1bd179e-9ead-46c5-9272-1bf76229165e")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40,7 +41,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "922cea97-f867-4162-bc2e-5216bc8033d5")
+		(uuid "e2e07f8a-255d-4f6a-9f58-3b7568beaac3")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -57,7 +58,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "a8df22b8-0c64-4ea1-bb0f-f11ebe3ec3b1")
+		(uuid "af7a4ed5-b8c9-46a9-8c5d-05364d2e56af")
 	)
 	(fp_line
 		(start -0.27 0.8)
@@ -67,29 +68,29 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "927641b7-d0b5-4f84-bea4-61f98e29c8c3")
+		(uuid "3a3abd92-39ff-443a-aa7c-4ae43c6e87d0")
 	)
 	(fp_circle
-		(center 0.9 -1.1)
-		(end 1.03 -1.1)
+		(center -1.8 -1.2)
+		(end -1.67 -1.2)
 		(stroke
 			(width 0.25)
 			(type solid)
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "14a7ba13-b74d-4185-8281-7caaea6cc5e0")
+		(uuid "f31271f5-9f83-46fa-9929-ad80f41153a5")
 	)
 	(fp_circle
-		(center 1 -0.5)
-		(end 1.13 -0.5)
+		(center -1 -0.5)
+		(end -1.13 -0.5)
 		(stroke
 			(width 0.25)
 			(type solid)
 		)
 		(fill no)
 		(layer "Cmts.User")
-		(uuid "f76099df-b9da-40a3-816e-5344e223d5a2")
+		(uuid "0f26fea9-bfe8-4570-8d19-ce42854b89f6")
 	)
 	(fp_circle
 		(center -1 0.8)
@@ -100,12 +101,12 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "cecf7ac8-d339-4392-ac6b-e4cfc8571805")
+		(uuid "b652da91-4350-4680-be14-b008fcc061af")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "c48a044f-cdc0-4798-9b58-8c375f770e82")
+		(uuid "e057b80a-7308-42a7-b616-197fb6b96d0a")
 		(effects
 			(font
 				(size 1 1)
@@ -114,16 +115,16 @@
 		)
 	)
 	(pad "1" smd rect
-		(at -1 0)
-		(size 1 1.6)
+		(at -1 0.1)
+		(size 1 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "4b290683-034c-41c2-bba0-5bd6d359323d")
+		(uuid "d3e2b923-3efb-4f47-8d70-2eaae8f4eaae")
 	)
 	(pad "2" smd rect
-		(at 1 0)
-		(size 1 1.6)
+		(at 1 0.1)
+		(size 1 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "25ea06cd-a12f-4d2b-92f6-7f010aff1994")
+		(uuid "ea05a31f-7b08-4ce4-8a5a-e882a67b5153")
 	)
 	(embedded_fonts no)
 	(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Murata_DFE201610P.step"
