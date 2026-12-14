@@ -1,0 +1,143 @@
+(footprint "C_0201_0603Metric"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Capacitor SMD 0201 (0603 Metric), KiCad stock copper land; paste apertures 0.30 x 0.32 mm at +/-0.26 mm (stencil gap 0.22 mm) per Murata GRM03 reflow land a = 0.20-0.25 mm")
+	(tags "capacitor")
+	(property "Reference" "REF**"
+		(at 0 -1.05 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "b826a7ab-9238-4402-b14b-f05dbf687c63")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "C_0201_0603Metric"
+		(at 0 1.05 0)
+		(layer "F.Fab")
+		(uuid "2a4e4d45-b229-4cc6-9389-13267c9f30c8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "984235d1-45e5-4220-b126-2d367d433767")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d5c52550-1357-4794-adea-b716536a614d")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "a9797517-11c8-4c5c-b408-8e448e5784f2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property ki_fp_filters "C_*")
+	(sheetname "/RP2350A/")
+	(sheetfile "rp2350a.kicad_sch")
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -0.7 -0.35)
+		(end 0.7 0.35)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "12386a7c-4c1b-4603-b439-be464486f826")
+	)
+	(fp_rect
+		(start -0.3 -0.15)
+		(end 0.3 0.15)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "4fa5db3d-ec89-42cd-8636-89586742d7ae")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 -0.68 0)
+		(layer "F.Fab")
+		(uuid "62d5b07f-dec8-464b-ac53-c9c7e6320122")
+		(effects
+			(font
+				(size 0.25 0.25)
+				(thickness 0.04)
+			)
+		)
+	)
+	(pad "" smd roundrect
+		(at -0.26 0)
+		(size 0.3 0.32)
+		(layers "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "871b99a7-f145-4c3d-bf6f-ae2289e9c942")
+	)
+	(pad "" smd roundrect
+		(at 0.26 0)
+		(size 0.3 0.32)
+		(layers "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "64309c7d-02e5-47d2-b9f8-a8f72ed9a2c4")
+	)
+	(pad "1" smd roundrect
+		(at -0.32 0)
+		(size 0.46 0.4)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "1f1c1665-3f73-4bec-8a27-c8a7bded228a")
+	)
+	(pad "2" smd roundrect
+		(at 0.32 0)
+		(size 0.46 0.4)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "ecd8b1e0-0067-467a-84b0-814286ff9322")
+	)
+	(embedded_fonts no)
+	(model "${OPENDRONE_LIB}/3dmodel/C_0201_0603Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

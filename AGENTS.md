@@ -52,10 +52,12 @@ reverse-polarity protection.
 | OSD pixel switch | U18 | SN74LVC1G3157DTBR | C2673087 | SPDT analog switch |
 | microSD slot | Card1 | TF-021B-H265 | C498185 | smaller footprint |
 
-The IMU land pattern is LGA-14 3.0 x 2.5 mm with pads 2 and 3 grounded and 10 and
-11 unconnected, electrically safe for Bosch BMI2xx, TDK ICM-4xxxx and ST LSM6D
-parts alike: swapping the IMU is not a layout change. Pad 9 (INT2 on the BMI270,
-CLKIN on TDK parts) dead-ends on the `imu` sheet, so a TDK part runs without clock sync.
+The IMU land pattern is LGA-14 3.0 x 2.5 mm with pads 2, 3, 10 and 11
+unconnected. Pads 2 and 3 are the BMI270 auxiliary ASDx and ASCx, which Bosch
+table 22 allows at VDDIO or unconnected, never ground. ST LSM6D parts need pads
+2 and 3 at Vdd_IO or GND, so they are not a drop-in. Check any other IMU's pin
+table before fitting it. Pad 9 (INT2 on the BMI270, CLKIN on TDK parts)
+dead-ends on the `imu` sheet, so a TDK part runs without clock sync.
 
 ## Connectors and I/O
 
@@ -98,6 +100,11 @@ exist here.
 - RP2350 core buck placement follows the RP2350 datasheet, section 6.3.8.1:
   L4 and its input and output capacitors stay tight to U10, with copper pulled
   back under the switch node.
+- L4 is polarised. Its dot goes on pad 1, the +1.1V (VOUT) end, as in RP2350
+  datasheet figures 22, 23 and 25 and the Raspberry Pi KiCad layout in Hardware
+  design with RP2350 (figure 4). The silkscreen dot sits outside that corner;
+  assemble with the part's dot on it. Its land is 1.0 x 1.4 mm, trimmed
+  0.2 mm on the USB side to clear the USB1 peg hole.
 
 ## Firmware
 

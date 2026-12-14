@@ -1724,15 +1724,17 @@
 		(color 0 0 0 0)
 		(uuid "d510ee41-7dae-4f9f-ba0f-9c8b419506c8")
 	)
-	(junction
-		(at 45.72 81.28)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e9142d64-5034-4b4b-a170-6456079c91af")
-	)
 	(no_connect
 		(at 93.98 78.74)
 		(uuid "1550b8d4-b25d-4854-abcd-f7116da83d15")
+	)
+	(no_connect
+		(at 49.53 78.74)
+		(uuid "6bb1f19f-db96-4306-99dc-3560285bca88")
+	)
+	(no_connect
+		(at 49.53 81.28)
+		(uuid "d605b1f9-d68e-4bab-89dc-4f4f6eb43ada")
 	)
 	(no_connect
 		(at 93.98 81.28)
@@ -1784,16 +1786,6 @@
 			(type default)
 		)
 		(uuid "1137341b-afcb-4cb8-8373-0a2546940b5c")
-	)
-	(wire
-		(pts
-			(xy 45.72 92.71) (xy 45.72 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "19c3ce17-570d-4ad4-bb58-67e7673a1313")
 	)
 	(wire
 		(pts
@@ -1887,16 +1879,6 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 81.28) (xy 49.53 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8a0aacf6-ae6b-4e37-a41b-bfadb8b19664")
-	)
-	(wire
-		(pts
 			(xy 72.39 90.17) (xy 72.39 92.71)
 		)
 		(stroke
@@ -1947,16 +1929,6 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 78.74) (xy 49.53 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d6a665f6-48ff-42bc-91ac-84a75bd6d0fd")
-	)
-	(wire
-		(pts
 			(xy 104.14 78.74) (xy 101.6 78.74)
 		)
 		(stroke
@@ -1964,16 +1936,6 @@
 			(type default)
 		)
 		(uuid "deaf9772-f26e-41a2-bb98-1b68798a2cff")
-	)
-	(wire
-		(pts
-			(xy 45.72 81.28) (xy 45.72 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e66b580a-3017-4644-8357-7217aa6af87c")
 	)
 	(wire
 		(pts
@@ -2100,7 +2062,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0201_0603Metric"
+		(property "Footprint" "lib:R_0201_0603Metric"
 			(at 107.95 80.518 90)
 			(hide yes)
 			(show_name no)
@@ -2341,84 +2303,6 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 45.72 92.71 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "3862b514-e5a5-4f1f-936b-1f28197f3c15")
-		(property "Reference" "#PWR0125"
-			(at 45.72 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 45.72 97.79 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 45.72 92.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 45.72 92.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 45.72 92.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f703f040-0b11-45a9-87f6-eb12a724f992")
-		)
-		(instances
-			(project "OpenFC"
-				(path "/fb88b6f9-ee39-4640-a9d4-04a17ceeac64/757ed1e6-9a5f-4a0e-a946-254eae8dfb0d"
-					(reference "#PWR0125")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
 		(at 83.82 50.8 0)
 		(unit 1)
 		(body_style 1)
@@ -2528,7 +2412,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "lib:C_0201_0603Metric"
 			(at 63.1952 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -3023,7 +2907,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "lib:C_0201_0603Metric"
 			(at 84.7852 50.8 0)
 			(hide yes)
 			(show_name no)
