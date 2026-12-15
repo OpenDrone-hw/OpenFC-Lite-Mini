@@ -3,6 +3,8 @@
 Open-Source RP2350 based Flight Controller (FC), 20 x 20 mm mounting pattern
 (FPV Drone standard). Part of OpenDrone by Incutec product lineup.
 
+Incutec team agents: read `~/Incutec/AGENTS.md` (or `$INCUTEC_WORKSPACE/AGENTS.md`) first.
+
 ## Architecture
 
 An RP2354A runs Betaflight against a custom target (`rp2350a` sheet: MCU, USB-C,
