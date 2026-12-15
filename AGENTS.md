@@ -185,7 +185,7 @@ The [Board rules](#board-rules) at the end of this file apply, a CI-checked copy
 
 - Render the board for the README: `$KPY <hardware-tooling>/hardware/kicad/render_board.py hardware/OpenFC.kicad_pcb --outdir images`, KiCad closed.
 - Fill MPN and Manufacturer fields from the LCSC numbers: `python3 hardware/tools/add_mpn_fields.py` (dry run; `--write` saves through kicad-skip, which cannot round-trip KiCad 10 schematics, so do not use `--write`).
-- `python3 hardware/tools/audit_design.py` prints the netlist audit for GPIO coverage, P1, U8, ADC filters, pull-ups, RUN and the status LED. Add `--target path/to/config.h` to compare the Mini target ID and literal pin assignments with the schematic. A finding returns exit status 1.
+- Audit the schematic against this file: `python3 hardware/tools/audit_design.py` exports the netlist with kicad-cli, checks every MCU GPIO against the GPIO map above, ADC filter capacitors, SPI CS and I2C pull-ups, RUN and the blue status LED, and writes `hardware/tools/design_audit.md` (not committed); exit status 1 on a finding.
 
 ## Board rules
 
