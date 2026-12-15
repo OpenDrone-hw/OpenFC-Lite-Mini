@@ -58,8 +58,8 @@ U9 is a shared LGA-14 3.0 x 2.5 mm land pattern for Bosch BMI2xx, TDK
 ICM-4xxxx and ST LSM6D parts: swapping the IMU is not a layout change.
 Rev3.3 grounds pins 2 and 3; for the fitted BMI270, [Bosch table 22, second footnote](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.PDF#page=135)
 asks for VDDIO or open on these unused auxiliary pins and excludes ground.
-Pins 10 and 11 are open. Pin 9 (INT2 on the BMI270, CLKIN on TDK parts) is
-the only pad on `/IMU/CLKIN`, so a TDK part runs without clock sync.
+Pins 10 and 11 are open. Pin 9 (INT2 on the BMI270, CLKIN on the ICM-42688-P)
+is the only pad on `/IMU/CLKIN`, so an ICM-42688-P runs without clock sync.
 
 ## Connectors and I/O
 
@@ -110,9 +110,10 @@ The [rev3.3 UF2](README.md#firmware) uses Betaflight 2026.6.3, target
 SHA-256 `fa3d607f5fa90932e33db4090d8965c1a3cdc7d9d88f2b7744a75107ae22cca9`.
 
 - Firmware source [d6939ca](https://github.com/OpenDrone-hw/betaflight/tree/d6939ca84d12bfe4b0f56fbb3495af1af1c97d0f)
-  differs from the earlier `f5f05a4` only in `OPENDRONE.md`. The [build notes](https://github.com/OpenDrone-hw/betaflight/blob/opendrone/2026.6/OPENDRONE.md)
-  cover the PICO fixes and BMI270 alignment backport. Keep `USE_MAG USE_BARO`
-  for settings compatibility.
+  differs from `f5f05a4`, the commit the two test builds flew, only in
+  `OPENDRONE.md`. The [build notes](https://github.com/OpenDrone-hw/betaflight/blob/opendrone/2026.6/OPENDRONE.md)
+  cover the PICO fixes and BMI270 alignment backport. Keep the build options
+  `USE_MAG USE_BARO`: a build with other options resets every setting.
 - Target [3b9d568](https://github.com/OpenDrone-hw/betaflight-config/blob/3b9d568418e1f9f9987ab29de2426f628fd30091/configs/ODRO/OPENFC_LITE_MINI/config.h)
   retains all 30 GPIO assignments from the OPDR target `673b338`.
 
