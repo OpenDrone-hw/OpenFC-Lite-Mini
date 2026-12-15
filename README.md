@@ -41,9 +41,11 @@ Technical write-up, part list and layout constraints: [AGENTS.md](AGENTS.md).
 
 ## Firmware
 
-The [Betaflight target](https://github.com/betaflight/config/tree/master/configs/ODRO/OPENFC_LITE_MINI)
-for the Mini is `OPENFC_LITE_MINI` (`ODRO`). Use the [rev3.3 UF2](firmware/OpenFC-Lite-Mini-rev3.3_betaflight_2026.6.3-d6939ca_cfg-3b9d568_OPENFC_LITE_MINI.uf2)
-for Betaflight 2026.6.3.
+For upstream Betaflight, use 2026.12 or later and select
+[`OPENFC_LITE_MINI`](https://github.com/betaflight/config/tree/master/configs/ODRO/OPENFC_LITE_MINI) (`ODRO`).
+
+The [rev3.3 UF2](firmware/OpenFC-Lite-Mini-rev3.3_betaflight_2026.6.3-d6939ca_cfg-3b9d568_OPENFC_LITE_MINI.uf2)
+here is an OpenDrone build of Betaflight 2026.6.3.
 
 If your board reports `OPENFC_LITE_MINI_RP2350A` (`OPDR`), it uses the earlier
 target name. The [archived 2026.6.3 build](firmware/archive/OpenFC-Lite-Mini-rev3.3_betaflight_2026.6.3-f5f05a4_cfg-673b338_OPENFC_LITE_MINI_RP2350A.uf2)
@@ -54,11 +56,11 @@ See the [build and test notes](https://github.com/OpenDrone-hw/betaflight/blob/o
 
 1. In the Betaflight App, open the CLI, run `diff all` and save the output.
 2. Run `bl rom`. The board reboots as a USB drive named `RP2350`.
-3. Copy the `.uf2` from `firmware/` onto that drive. The board restarts on
-   its own.
+3. To install the OpenDrone build, copy the rev3.3 `.uf2` from `firmware/`
+   onto that drive. The board restarts on its own.
 4. Reconnect and review the saved settings. When moving from OPDR to ODRO,
-   skip the old `board_name` and `manufacturer_id` lines. Restore your settings
-   in the CLI and run `save`.
+   skip the old `board_name` and `manufacturer_id` lines. Restore compatible
+   settings in the CLI and run `save`.
 
 In the [front view](images/front.png), the `boot` button is to the left of the processor.
 
