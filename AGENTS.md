@@ -54,18 +54,18 @@ reverse-polarity protection.
 | OSD pixel switch | U18 | SN74LVC1G3157DTBR | C2673087 | SPDT analog switch |
 | microSD slot | Card1 | TF-021B-H265 | C498185 | smaller footprint |
 
-U9 uses a shared 3.0 × 2.5 mm LGA-14 footprint. On rev3.3, pins 2 and 3
-connect to ground. For the fitted BMI270, [Bosch table 22, second footnote](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.PDF#page=135)
-specifies open or VDDIO for these unused auxiliary pins and excludes ground.
-Pins 10 and 11 are open. Pin 9 (INT2) is the only pad on `/IMU/CLKIN`.
-The target also enables the ICM-42688-P driver. Check each sensor's pin
-functions, supplies, lands and orientation separately.
+U9 is a shared LGA-14 3.0 x 2.5 mm land pattern for Bosch BMI2xx, TDK
+ICM-4xxxx and ST LSM6D parts: swapping the IMU is not a layout change.
+Rev3.3 grounds pins 2 and 3; for the fitted BMI270, [Bosch table 22, second footnote](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.PDF#page=135)
+asks for VDDIO or open on these unused auxiliary pins and excludes ground.
+Pins 10 and 11 are open. Pin 9 (INT2 on the BMI270, CLKIN on TDK parts) is
+the only pad on `/IMU/CLKIN`, so a TDK part runs without clock sync.
 
 ## Connectors and I/O
 
 | Connector | Part and contacts |
 |---|---|
-| P1, ESC | 8-pin JST SH, SM08B-SRSS-TB (C160407). 1 +BATT, 2 GND, 3 current sense, 4 telemetry (RP0), 5–8 M1–M4 (GPIO25 down to GPIO22) |
+| P1, ESC | 8-pin JST SH, SM08B-SRSS-TB (C160407). 1 +BATT, 2 GND, 3 current sense, 4 telemetry (RP0), 5-8 M1-M4 (GPIO25 down to GPIO22) |
 | U8, VTX | 6-pin JST SH, SM06B-SRSS-TB (C160405). 1 switched +10V, 2 GND, 3 UART0 TX, 4 UART0 RX, 5 GND, 6 UART1 RX (RX1) |
 | USB1 | 16-pin USB-C, full speed, for configuration and flashing |
 
@@ -115,8 +115,6 @@ SHA-256 `fa3d607f5fa90932e33db4090d8965c1a3cdc7d9d88f2b7744a75107ae22cca9`.
   for settings compatibility.
 - Target [3b9d568](https://github.com/OpenDrone-hw/betaflight-config/blob/3b9d568418e1f9f9987ab29de2426f628fd30091/configs/ODRO/OPENFC_LITE_MINI/config.h)
   retains all 30 GPIO assignments from the OPDR target `673b338`.
-  [Upstream #1284](https://github.com/betaflight/config/pull/1284) also
-  defines `BOX_USER1_NAME` as `VTX POWER`.
 
 For a first flash, hold the boot button while connecting USB-C, then copy
 the UF2 to the RP2350 drive. See [Updating](README.md#updating) for backups

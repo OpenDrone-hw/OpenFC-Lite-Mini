@@ -43,7 +43,7 @@ Technical write-up, part list and layout constraints: [AGENTS.md](AGENTS.md).
 
 ## Firmware
 
-For upstream Betaflight, use 2026.12 or later and select
+Official firmware: Betaflight 2026.12.x, target
 [`OPENFC_LITE_MINI`](https://github.com/betaflight/config/tree/master/configs/ODRO/OPENFC_LITE_MINI) (`ODRO`).
 
 The [rev3.3 UF2](firmware/OpenFC-Lite-Mini-rev3.3_betaflight_2026.6.3-d6939ca_cfg-3b9d568_OPENFC_LITE_MINI.uf2)
@@ -71,11 +71,11 @@ In the [front view](images/front.png), the `boot` button is to the left of the p
 In the [back view](images/back.png), the microSD slot is on the left and
 USB-C is on the right. TX and RX are named from the controller's side.
 
-- **P1** is the upper eight-pin socket. From right to left, pins 1–8 are
+- **P1** is the upper eight-pin socket. From right to left, pins 1-8 are
   battery, ground, current sense, telemetry, M1, M2, M3 and M4.
   Pin 4 shares the `RP0` pad. OpenESC leaves it unused and returns telemetry
   over the motor signal lines.
-- **U8** is the lower six-pin socket. From left to right, pins 1–6 are
+- **U8** is the lower six-pin socket. From left to right, pins 1-6 are
   switched 10 V, ground, TX0, RX0, ground and RX1.
   Pin 6 shares the `RX1` pad.
 
