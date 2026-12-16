@@ -43,6 +43,8 @@ Technical write-up, part list and layout constraints: [AGENTS.md](AGENTS.md).
 
 ## Firmware
 
+Which file to install on a board you bought: [opendrone.be/guides/flash](https://opendrone.be/guides/flash). The images and build steps below are for building it yourself.
+
 Official firmware: Betaflight 2026.12.x, target
 [`OPENFC_LITE_MINI`](https://github.com/betaflight/config/tree/master/configs/ODRO/OPENFC_LITE_MINI) (`ODRO`).
 
