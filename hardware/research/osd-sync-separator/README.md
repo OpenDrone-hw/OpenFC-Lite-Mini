@@ -1,8 +1,7 @@
 # Analog OSD sync separator: why it fails with some cameras
 
-Research of 2026-10-25 into the composite video sync separator of the `osd` sheet (RP2354 PIO analog OSD, Betaflight
-FB_OSD at master `d593400a`). Datasheets are linked inside the notes. Values marked "my calc" in the notes are
-calculations: SPICE and a scope check come first.
+The composite video sync separator of the `osd` sheet (RP2354 PIO analog OSD, Betaflight FB_OSD at master
+`d593400a`). The proposed values are calculations: SPICE and a scope check come first.
 
 ## Finding
 
@@ -23,11 +22,3 @@ separator in the next revision only if a camera still fails.
 | --- | --- | --- |
 | May 2026 | Bench test of a pre-alpha FC | Camera direct to monitor works; camera through the OSD path gives only snow. Holding OSD_EN permanently low or high does not pass the video through. A separate counter on the sync pin counts about 16,000 syncs per second. Bridging the 75R input resistor does not help. Hypothesis, unmeasured: the output op-amp's typical 100 ohm output impedance in series with the 75R termination gives about 175 ohm |
 | Oct 2026 | Another RP2350 FB_OSD board designer (Discord) | FB_OSD works only with cameras whose sync tip sits at or above 0 V; cameras that drive sync to about -1 V give garbage, and FPV cameras follow no standard here. A video buffer or signal conditioning stage in front of the RP2350 made it work across his cameras. Not tested on our board |
-
-## Notes
-
-| Note | Content |
-| --- | --- |
-| [sync_separator_designs.md](notes/sync_separator_designs.md) | Sync separator options and the two proposed fixes |
-| [camera_cvbs_compatibility.md](notes/camera_cvbs_compatibility.md) | CVBS level variation between analog FPV cameras against the current circuit |
-| [betaflight_fbosd_reference.md](notes/betaflight_fbosd_reference.md) | Betaflight RP2350 FB_OSD: reference hardware and what the firmware expects on the sync pin |
