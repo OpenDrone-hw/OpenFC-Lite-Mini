@@ -117,9 +117,7 @@ SHA-256 `fa3d607f5fa90932e33db4090d8965c1a3cdc7d9d88f2b7744a75107ae22cca9`.
 - Target [3b9d568](https://github.com/OpenDrone-hw/betaflight-config/blob/3b9d568418e1f9f9987ab29de2426f628fd30091/configs/ODRO/OPENFC_LITE_MINI/config.h)
   retains all 30 GPIO assignments from the OPDR target `673b338`.
 
-For a first flash, hold the boot button while connecting USB-C, then copy
-the UF2 to the RP2350 drive. See [Updating](README.md#updating) for backups
-and the OPDR to ODRO transition.
+Flashing and updating: [opendrone.be/guides/flash](https://opendrone.be/guides/flash).
 
 The LED strip runs on PIO1: on the default PIO2 the FB OSD program (31 of 32
 instructions) no longer fits next to it and the OSD stays blank. The LED pad is
