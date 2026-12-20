@@ -74,7 +74,7 @@ is the only pad on `/IMU/CLKIN`, so an ICM-42688-P runs without clock sync.
 | Connector | Part and contacts |
 |---|---|
 | P1, ESC | 8-pin JST SH, SM08B-SRSS-TB (C160407). 1 +BATT, 2 GND, 3 current sense, 4 telemetry (RP0), 5-8 M1-M4 (GPIO25 down to GPIO22) |
-| U8, VTX | 6-pin JST SH, SM06B-SRSS-TB (C160405). 1 switched +10V, 2 GND, 3 UART0 TX, 4 UART0 RX, 5 GND, 6 UART1 RX (RX1) |
+| U8, VTX | 6-pin JST SH, SM06B-SRSS-TB (C160405). 1 switched +10V, 2 GND, 3 UART0 TX, 4 UART0 RX, 5 GND, 6 DJI SBUS (to UART1 RX through JP1) |
 | USB1 | 16-pin USB-C, full speed, for configuration and flashing |
 
 Everything else is solder pads (`pads` sheet).
@@ -90,7 +90,7 @@ stock DJI cable; bridge it to take SBUS from the air unit instead.
 | 0, 1 | UART0 TX/RX, VTX connector |
 | 2, 3 | PIO UART0 TX/RX, RP0 shares P1 pin 4 |
 | 4, 5 | I2C0 SDA/SCL, pulled up to 3.3 V |
-| 6, 7 | UART1 TX/RX, RX1 shares U8 pin 6. Firmware handles SBUS inversion at the IO mux. |
+| 6, 7 | UART1 TX/RX, RX1 takes U8 pin 6 when JP1 is bridged. Firmware handles SBUS inversion at the IO mux. |
 | 8 | LED strip through Q6, inverted |
 | 9 | IMU interrupt |
 | 10-13 | SPI1 SCK/MOSI/MISO/CS, IMU |
@@ -187,6 +187,7 @@ The [OpenDrone board rules](https://github.com/OpenDrone-hw/.github/blob/main/CO
 
 | Rev | Date | Change |
 |---|---|---|
+| Rev3.4 | 2026-12-20 | TLV76733 3.3 V LDO (16 V in) and gyro LDO fed from +3.3V, C2 4.7 uF. IMU pins 2 and 3 open. JP1 solder jumper for DJI SBUS. PG LED pull-up R34 on +3.3V. L4 polarity dot at pad 1. 1.6 mm stackup. Export `OpenFC-Lite-Mini-rev3.4`. |
 | Rev3.3 | 2026-08-25 | Export `OpenFC-Lite-Mini-rev3.3`. Silkscreen brand: incutec. |
 | Rev3.2 | 2026-08-18 | Export `OpenFC-Lite-Mini-rev3.2`. |
 | Rev3.1 | 2026-08-14 | TPS2116 mux replaced by the DSK24 diode-OR into +4v5. |

@@ -37,7 +37,7 @@ mounting pattern, part of the incutec OpenDrone line.
 
 * 2S also works. The 10 V output then drops to battery voltage.
 
-DJI O3 or O4 together with a receiver: remove the SBUS wire (pin 6) from the DJI cable. Connector pin 6 is on the same net as the RX1 pad (UART1 RX, the default receiver input), so the air unit's SBUS output and the receiver drive one line and the receiver is not detected.
+DJI O3 or O4: the SBUS wire (VTX connector pin 6) reaches UART1 RX, the default receiver input, only through solder jumper JP1, which ships open. A receiver on the RX1 pad works with the stock DJI cable. To take SBUS from the air unit instead, bridge JP1. On rev3.3 boards pin 6 is wired to RX1 directly: remove the SBUS wire from the DJI cable when a receiver is fitted.
 
 Technical write-up, part list and layout constraints: [AGENTS.md](AGENTS.md).
 
@@ -71,8 +71,8 @@ USB-C is on the right. TX and RX are named from the controller's side.
   Pin 4 shares the `RP0` pad. OpenESC leaves it unused and returns telemetry
   over the motor signal lines.
 - **U8** is the lower six-pin socket. From left to right, pins 1-6 are
-  switched 10 V, ground, TX0, RX0, ground and RX1.
-  Pin 6 shares the `RX1` pad.
+  switched 10 V, ground, TX0, RX0, ground and DJI SBUS.
+  Pin 6 reaches the `RX1` pad only through solder jumper JP1, open as shipped.
 
 ## Contributing
 
