@@ -35,7 +35,7 @@ Serial capacity is three UARTs, two hardware and one synthesised with PIO.
 
 The 10 V rail is gated by the MCU so firmware can switch a VTX off. D6 and D10
 diode-OR battery and USB into +4v5 with no pass element, and the external 5 V
-pads hang directly on the buck output, so USB never back-feeds them. There is no
+pads hang directly on the buck output, so USB never back-feeds them. The 4V5 pads (J5 and J40) sit on +4v5 itself. There is no
 reverse-polarity protection.
 
 ## Key parts
