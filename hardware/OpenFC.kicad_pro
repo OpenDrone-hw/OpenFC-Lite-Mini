@@ -791,7 +791,9 @@
     "DOC_RATING": "3S-6S input, BEC 10 V switchable + 5 V always-on, 3 A",
     "DOC_TAGLINE": "RP2354A Betaflight flight controller, microSD blackbox, analog OSD, external RX",
     "DOC_VARIANT": "20×20",
-    "OPENDRONE_LIB": "${KIPRJMOD}/KiCad-Library"
+    "OPENDRONE_LIB": "${KIPRJMOD}/KiCad-Library",
+    "REV": "rev3.4",
+    "REV_DATE": "20/12/2026"
   },
   "tuning_profiles": {
     "meta": {
