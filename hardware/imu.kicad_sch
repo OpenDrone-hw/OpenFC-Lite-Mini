@@ -2612,7 +2612,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "${OPENDRONE_LIB}/datasheet/BMI270.pdf"
 			(at 72.39 69.85 0)
 			(hide yes)
 			(show_name no)
