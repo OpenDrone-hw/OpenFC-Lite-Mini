@@ -307,7 +307,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "${KIPRJMOD}/KiCad-Library/datasheet/BMI270.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -516,7 +516,7 @@
 			(at 1.17 0.25 90)
 			(size 0.6 0.27)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "GND")
+			(net "unconnected-(U9-SDx{slash}AH1{slash}Qvar1-Pad2)")
 			(pinfunction "SDx/AH1/Qvar1_2")
 			(pintype "unspecified")
 			(uuid "b0cec7fd-2239-48a9-bbab-43fb2890719b")
@@ -525,7 +525,7 @@
 			(at 1.17 -0.25 90)
 			(size 0.6 0.27)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "GND")
+			(net "unconnected-(U9-SCx{slash}AH2{slash}Qvar2-Pad3)")
 			(pinfunction "SCx/AH2/Qvar2_3")
 			(pintype "unspecified")
 			(uuid "8e6ce0b5-154c-4471-bd7a-da5d1ca57150")
@@ -669,7 +669,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "${KIPRJMOD}/KiCad-Library/datasheet/AOTA-B201610S3R3-101-T.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -1104,7 +1104,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "RC0201FR-07510RL"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1117,7 +1117,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "YAGEO"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1431,7 +1431,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "BUZZER-"
 			(at 0 1 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2185,7 +2185,7 @@
 				)
 			)
 		)
-		(property "MPN" "XL-1005UGC "
+		(property "MPN" "XL-1005UGC"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2531,7 +2531,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "I2C0.SDA"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2874,7 +2874,7 @@
 				)
 			)
 		)
-		(property "MPN" "XL-1005UGC "
+		(property "MPN" "XL-1005UGC"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3028,7 +3028,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "10V"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3120,7 +3120,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "I2C0.SCL"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3404,7 +3404,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "M1"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3496,7 +3496,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "4V5"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3588,7 +3588,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "LED_STRIP"
 			(at 0 1 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3680,7 +3680,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "UART1_TX"
 			(at 0 1 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3874,7 +3874,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C41378174.pdf"
+		(property "Datasheet" "${KIPRJMOD}/KiCad-Library/datasheet/RP2350.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -3896,7 +3896,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Raspberry Pi(树莓派)"
+		(property "Manufacturer" "Raspberry Pi"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4723,7 +4723,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "AF0201FR-076K49L"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4736,7 +4736,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "YAGEO"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4828,6 +4828,186 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Capacitor_SMD:C_0402_1005Metric"
+		(layer "F.Cu")
+		(uuid "5a0bce2c-1359-45bc-9831-d2111dac291d")
+		(at 155.426573 96.030709)
+		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(tags "capacitor")
+		(property "Reference" "C2"
+			(at 0 -1.16 0)
+			(layer "F.SilkS")
+			(uuid "b49f297e-0e42-41bc-b8b8-699a3e527920")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "4.7uF"
+			(at 0 1.16 0)
+			(layer "F.Fab")
+			(uuid "0fa1e337-8910-4923-95d9-af3bc82a4335")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "103e9ab8-df3e-4e7a-96c1-730d1aa9b81a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5d0fd495-23a9-44ac-a2e4-c54cacf16c23")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "bb9b9caf-0b63-406c-9cfd-374a32569e3b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C23733"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c6ecc91b-0c02-408c-a6d5-f7c6bbef54b3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05A475MP5NRNC"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e282aeb1-8a4d-400b-8553-0b5d1823ab0b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a215b216-e127-43aa-9ef1-9b667c0486d9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/f8522f96-c979-41d2-ae00-e5ad899a3161/1b324c1e-a789-427e-a6e6-290c0719fe4b")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.107836 -0.36)
+			(end 0.107836 -0.36)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "a8dd807a-5cc7-4c09-a320-a66165a76cd1")
+		)
+		(fp_line
+			(start -0.107836 0.36)
+			(end 0.107836 0.36)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "f4c27fb3-0737-42f9-b5df-29307f21c1de")
+		)
+		(fp_rect
+			(start -0.91 -0.46)
+			(end 0.91 0.46)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "de6612ea-f948-4cbc-8b11-59c7af0cceb7")
+		)
+		(fp_rect
+			(start -0.5 -0.25)
+			(end 0.5 0.25)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "8b10f584-89d8-4251-8fc9-d5bd18d124fd")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "e961afd2-b695-4851-800b-4b433087e191")
+			(effects
+				(font
+					(size 0.25 0.25)
+					(thickness 0.04)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -0.48 0)
+			(size 0.56 0.62)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "+3.3V")
+			(uuid "8ebca152-230b-4846-ad6e-f74030ae036a")
+		)
+		(pad "2" smd roundrect
+			(at 0.48 0)
+			(size 0.56 0.62)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "GND")
+			(uuid "284127de-2ae3-4cb8-aee1-a86c39cb43a8")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -5332,7 +5512,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "GND"
 			(at 0 1 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5436,7 +5616,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C2876234.pdf"
+		(property "Datasheet" "${KIPRJMOD}/KiCad-Library/datasheet/LP5912.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5470,7 +5650,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "TI(德州仪器)"
+		(property "Manufacturer" "Texas Instruments"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5747,7 +5927,7 @@
 			(size 0.375 0.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "+4v5")
+			(net "+3.3V")
 			(pinfunction "EN_4")
 			(pintype "unspecified")
 			(uuid "babf20cb-9d99-4fd3-971f-446047238e22")
@@ -5767,7 +5947,7 @@
 			(size 0.375 0.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "+4v5")
+			(net "+3.3V")
 			(pinfunction "IN_6")
 			(pintype "unspecified")
 			(uuid "aea61fae-553f-4977-8cea-0cc83d402d61")
@@ -5813,7 +5993,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "CURRENT"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6056,7 +6236,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "RTT012401FTH"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6069,7 +6249,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "RALEC"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6191,7 +6371,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "VBAT"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6667,7 +6847,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "M2"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6759,7 +6939,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "4V5"
 			(at 0 1 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6851,7 +7031,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "PIOUART0_TX"
 			(at 0 1 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6943,7 +7123,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "GND"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7229,7 +7409,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "VIDEO_OUT"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7321,7 +7501,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "PU0RX"
 			(at 0 1 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7413,7 +7593,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "M3"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7505,7 +7685,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "GND"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7597,7 +7777,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "M4"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7887,7 +8067,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "GND"
 			(at 0 1 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7989,7 +8169,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "${KIPRJMOD}/KiCad-Library/datasheet/TS2306A240GFMSM9-C2976675.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -8418,7 +8598,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "LED_STRIP"
 			(at 0 1 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8510,7 +8690,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "GND"
 			(at 0 1 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8603,7 +8783,7 @@
 				)
 			)
 		)
-		(property "Value" "22uF"
+		(property "Value" "4.7uF"
 			(at 0 1.16 90)
 			(layer "F.Fab")
 			(uuid "8a5882de-aca2-488f-9271-aebd72020e14")
@@ -8648,7 +8828,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C415703"
+		(property "LCSC" "C23733"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8661,7 +8841,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R60J226ME11D"
+		(property "MPN" "CL05A475MP5NRNC"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8674,7 +8854,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8800,7 +8980,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "VIDEO_IN"
 			(at 0 1 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8892,7 +9072,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "UART0_RX"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9043,7 +9223,7 @@
 				)
 			)
 		)
-		(property "MPN" "XL-1005UGC "
+		(property "MPN" "XL-1005UGC"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9256,7 +9436,7 @@
 				)
 			)
 		)
-		(property "MPN" "XL-1005UGC "
+		(property "MPN" "XL-1005UGC"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9410,7 +9590,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "GND"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9886,7 +10066,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "3V3"
 			(at 0 1 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9978,7 +10158,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "UART0_TX"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10262,7 +10442,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "U1RX"
 			(at 0 1 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10605,7 +10785,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "RC0201FR-077K5L"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10618,7 +10798,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "YAGEO"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11508,7 +11688,7 @@
 				)
 			)
 		)
-		(property "Value" "5V"
+		(property "Value" "GND"
 			(at 0 1 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12002,7 +12182,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "${KIPRJMOD}/KiCad-Library/datasheet/LMR51430.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -12648,7 +12828,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "${KIPRJMOD}/KiCad-Library/datasheet/XRTC303020D4R7MBCA.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -12788,392 +12968,6 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Changjiang_FTC303020D.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm"
-		(layer "B.Cu")
-		(uuid "2610074f-016a-4c89-a4b8-4baa958b8ce9")
-		(at 150.68 88.3025 -90)
-		(descr "WSON, 6 Pin (http://www.ti.com/lit/ds/symlink/tps61040.pdf#page=35)")
-		(tags "WSON NoLead")
-		(property "Reference" "U7"
-			(at 0 1.95 90)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "ea5993e9-4fa2-496f-a109-d2d27ca6a0d7")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "LP5912-3.3DRVR"
-			(at 0 -1.95 90)
-			(layer "B.Fab")
-			(uuid "2e86b7dd-59c2-42c7-9633-219b60cb041f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lp5912.pdf"
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "7efa6fe8-915e-4a7b-a586-c4b48637738a")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" "500-mA Ultra-Low-Noise Low-IQ LDO, 3.3V, WSON-6"
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "8a4ddc9f-c217-44a3-88b3-9c1805e38424")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "KiLib_Generator" "package/no_lead"
-			(at 0 0 90)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "7823884f-0b7a-4db7-bf19-7f31a1c4a982")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "LCSC" "C524780"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "693d61c4-c2ab-4f81-be2d-daab5665fd48")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "MPN" "LP5912-3.3DRVR"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "eb5dd78d-59cb-4751-b559-ff380a40b180")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Manufacturer" "Texas Instruments"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "cb4e0e47-bf5b-4fd8-acd3-6207022a909a")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property ki_fp_filters "WSON*1EP*2x2mm*P0.65mm*")
-		(path "/f8522f96-c979-41d2-ae00-e5ad899a3161/181faf0a-f2e6-4c71-a11a-8e0a823ed42d")
-		(sheetname "/POWER/")
-		(sheetfile "power.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "6" "4" "3" "7" "2" "1" "5")
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.699252 1.11)
-			(end 1.11 1.11)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "eb3a0333-2fa8-45da-b9d3-fdadce18d0f4")
-		)
-		(fp_line
-			(start 1.11 -1.11)
-			(end -1.11 -1.11)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "0a3a1d90-efc9-48e0-b8a4-513a150751ef")
-		)
-		(fp_poly
-			(pts
-				(xy -0.99 1.12) (xy -1.13 1.31) (xy -0.85 1.31)
-			)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill yes)
-			(layer "B.SilkS")
-			(uuid "5f9df02f-a80c-42dc-92e4-f8ed5e7fcab8")
-		)
-		(fp_line
-			(start -1.25 1.25)
-			(end 1.25 1.25)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "f67a832a-00b3-4572-bf46-37c6a5e71887")
-		)
-		(fp_line
-			(start 1.25 1.25)
-			(end 1.25 1.1)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "1599117b-b197-4758-8c85-b2bf1188712c")
-		)
-		(fp_line
-			(start -1.33 1.1)
-			(end -1.25 1.1)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "bedc92e1-a461-469e-946e-9f8ac9d79ba6")
-		)
-		(fp_line
-			(start -1.25 1.1)
-			(end -1.25 1.25)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "dcaea154-472f-468d-9214-7bb2de25baf9")
-		)
-		(fp_line
-			(start 1.25 1.1)
-			(end 1.33 1.1)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "a77fc3ef-2bdc-4d96-aac6-8678eef32d2f")
-		)
-		(fp_line
-			(start 1.33 1.1)
-			(end 1.33 -1.1)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "8e0e79f5-e83e-4721-86c5-8db8c76fcb90")
-		)
-		(fp_line
-			(start -1.33 -1.1)
-			(end -1.33 1.1)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "3ca3cc64-df96-4e24-9b4e-e26da265bff6")
-		)
-		(fp_line
-			(start -1.25 -1.1)
-			(end -1.33 -1.1)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "d3ceac73-9eaf-445c-b878-c215265495a4")
-		)
-		(fp_line
-			(start 1.25 -1.1)
-			(end 1.25 -1.25)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "51e0421d-77e9-43d1-a7fe-42298181e5d7")
-		)
-		(fp_line
-			(start 1.33 -1.1)
-			(end 1.25 -1.1)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "845dfcf8-e93f-4a91-a668-1067e92e28a6")
-		)
-		(fp_line
-			(start -1.25 -1.25)
-			(end -1.25 -1.1)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "008302aa-f6d5-4514-a2f7-a7882fb3b71f")
-		)
-		(fp_line
-			(start 1.25 -1.25)
-			(end -1.25 -1.25)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "203c4263-c9d2-4e00-bb0e-8d596c98518d")
-		)
-		(fp_poly
-			(pts
-				(xy -0.5 1) (xy 1 1) (xy 1 -1) (xy -1 -1) (xy -1 0.5)
-			)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "5b8aad77-a536-4e54-a2e2-a0626ce7597a")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
-			(layer "B.Fab")
-			(uuid "3f77e5a7-8b18-476b-82fc-430b0428bc86")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.08)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "" smd roundrect
-			(at 0 -0.4 270)
-			(size 0.81 0.64)
-			(layers "B.Paste")
-			(roundrect_rratio 0.25)
-			(uuid "744515d7-dde5-4afc-98ce-d84bfc926d13")
-		)
-		(pad "" smd roundrect
-			(at 0 0.4 270)
-			(size 0.81 0.64)
-			(layers "B.Paste")
-			(roundrect_rratio 0.25)
-			(uuid "82e6cbe7-36df-482e-9678-35891a4ba013")
-		)
-		(pad "1" smd roundrect
-			(at -0.8875 0.65 270)
-			(size 0.375 0.4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "+3.3V")
-			(pinfunction "OUT_1")
-			(pintype "power_out")
-			(uuid "ff698bb5-bfcc-4ebc-bddb-85cae73b8ae7")
-		)
-		(pad "3" smd roundrect
-			(at -0.8875 -0.65 270)
-			(size 0.375 0.4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "GND")
-			(pinfunction "GND_3")
-			(pintype "power_in")
-			(uuid "ad3dbf7d-691d-4fc4-be00-730fd9a1330c")
-		)
-		(pad "4" smd roundrect
-			(at 0.8875 -0.65 270)
-			(size 0.375 0.4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "+4v5")
-			(pinfunction "EN_4")
-			(pintype "input")
-			(uuid "e7a55c0d-cac3-4a35-b9d9-5895b8e7deb7")
-		)
-		(pad "5" smd roundrect
-			(at 0.8875 0 270)
-			(size 0.375 0.4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "GND")
-			(pinfunction "PG_5")
-			(pintype "open_collector")
-			(uuid "17ea53f8-dc7e-45c3-9168-593bc8c49079")
-		)
-		(pad "6" smd roundrect
-			(at 0.8875 0.65 270)
-			(size 0.375 0.4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "+4v5")
-			(pinfunction "IN_6")
-			(pintype "power_in")
-			(uuid "c37a9aa5-f61e-48be-823b-66d77f2a34e3")
-		)
-		(pad "7" smd rect
-			(at 0 0 270)
-			(size 1 1.6)
-			(property pad_prop_heatsink)
-			(layers "B.Cu" "B.Mask")
-			(net "GND")
-			(pinfunction "EP_7")
-			(pintype "passive")
-			(zone_connect 2)
-			(uuid "6edefd04-408c-4fc8-82ab-8923171bf8ab")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_SON.3dshapes/WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -13415,7 +13209,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://lcsc.com/product-detail/Others_JST-Sales-America__JST-Sales-America-SM06B-SRSS-TB-LF-SN_C160405.html"
+		(property "Datasheet" "${KIPRJMOD}/KiCad-Library/datasheet/JST-SH-SR-Series.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -13611,7 +13405,7 @@
 			(size 0.6 1.55)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.15)
-			(net "/PADS/U1RX")
+			(net "Net-(JP1-B)")
 			(pinfunction "6_6")
 			(pintype "unspecified")
 			(uuid "fbeb612a-8bcf-4f89-aeee-54bc993aa399")
@@ -14897,7 +14691,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://lcsc.com/product-detail/Schottky-Barrier-Diodes-SBD_DSK24-K24_C64890.html"
+		(property "Datasheet" "${KIPRJMOD}/KiCad-Library/datasheet/DSK24.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -15451,7 +15245,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "${KIPRJMOD}/KiCad-Library/datasheet/AP1606.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -15683,7 +15477,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C76928"
+		(property "LCSC" "C76939"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -15697,7 +15491,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM033R60J104KE19D"
+		(property "MPN" "GRM033R61E104KE14D"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -16053,7 +15847,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://lcsc.com/product-detail/Schottky-Barrier-Diodes-SBD_DSK24-K24_C64890.html"
+		(property "Datasheet" "${KIPRJMOD}/KiCad-Library/datasheet/DSK24.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -16406,7 +16200,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "${KIPRJMOD}/KiCad-Library/datasheet/AP1606.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -16800,7 +16594,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "${KIPRJMOD}/KiCad-Library/datasheet/XRTC303020D4R7MBCA.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -17187,7 +16981,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "${KIPRJMOD}/KiCad-Library/datasheet/XTM25012000JT00351001.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -17442,7 +17236,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "RC0201FR-07510RL"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -17456,7 +17250,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "YAGEO"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -17984,7 +17778,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "22uF"
+		(property "Value" "4.7uF"
 			(at 0 -1.16 0)
 			(layer "B.Fab")
 			(uuid "0304fc60-5634-4394-bd23-509aa11c2c49")
@@ -18033,7 +17827,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C415703"
+		(property "LCSC" "C23733"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -18047,7 +17841,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155R60J226ME11D"
+		(property "MPN" "CL05A475MP5NRNC"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -18061,7 +17855,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -18804,7 +18598,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "${KIPRJMOD}/KiCad-Library/datasheet/LMR51430.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -19243,7 +19037,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "${KIPRJMOD}/KiCad-Library/datasheet/SN74LVC1G3157DTBR.pdf"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -20453,7 +20247,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "RTT012401FTH"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -20467,7 +20261,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "RALEC"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -20561,6 +20355,364 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "OpenDrone:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm"
+		(layer "B.Cu")
+		(uuid "b872e499-1044-4853-9803-8e746e8ad83b")
+		(at 150.68 88.3025 -90)
+		(descr "WSON, 6 Pin (http://www.ti.com/lit/ds/symlink/tps61040.pdf#page=35), generated with kicad-footprint-generator ipc_noLead_generator.py")
+		(tags "WSON NoLead")
+		(property "Reference" "U7"
+			(at 0 1.95 90)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "632c81b0-843b-4aa1-84b6-e0b3846259b6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "TLV76733DRVR"
+			(at 0 -1.95 90)
+			(layer "B.Fab")
+			(uuid "80c8dc12-04dc-4691-a18f-e5d3214ee484")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" "${KIPRJMOD}/KiCad-Library/datasheet/TLV76733DRVR.pdf"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "935075a4-6728-4e9a-9b3a-901c69a18ec4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "1 A 16 V LDO, 3.3 V fixed output, WSON-6 2x2 (DRV)"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "128e529d-c397-41a1-92f3-95fc16cb0add")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C2848334"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "648f06cd-18a4-41c7-80b9-401e331d1e07")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "TLV76733DRVR"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "21516e42-ab9f-4e3f-b486-13dbe07838b9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "069fd501-a13c-484c-8a4c-48e9c9eafe29")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/f8522f96-c979-41d2-ae00-e5ad899a3161/181faf0a-f2e6-4c71-a11a-8e0a823ed42d")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.699252 1.11)
+			(end 1.11 1.11)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "b96c7ce9-ecaa-451d-97bd-c7e6584117b7")
+		)
+		(fp_line
+			(start 1.11 -1.11)
+			(end -1.11 -1.11)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "451ec458-dcc6-4042-a909-6b711e43f63c")
+		)
+		(fp_poly
+			(pts
+				(xy -0.99 1.12) (xy -1.13 1.31) (xy -0.85 1.31)
+			)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill yes)
+			(layer "B.SilkS")
+			(uuid "18ba4b64-e372-41fb-8726-8b583713b628")
+		)
+		(fp_line
+			(start -1.25 1.25)
+			(end 1.25 1.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "4725ae99-c12b-4684-b86f-6c7320556891")
+		)
+		(fp_line
+			(start 1.25 1.25)
+			(end 1.25 1.1)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "70613dbe-3c8a-4f24-aa9e-fa4133b306fb")
+		)
+		(fp_line
+			(start -1.33 1.1)
+			(end -1.25 1.1)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "6bd2b140-c7d5-4593-9387-faf9bb7ba05d")
+		)
+		(fp_line
+			(start -1.25 1.1)
+			(end -1.25 1.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "a965f1b5-9b16-4be6-8290-7b0da0c2c778")
+		)
+		(fp_line
+			(start 1.25 1.1)
+			(end 1.33 1.1)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "9b1e9d4b-ebbd-421d-be2a-c1441617c0ee")
+		)
+		(fp_line
+			(start 1.33 1.1)
+			(end 1.33 -1.1)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "c85f4f17-c732-4433-9ca0-bba62084215f")
+		)
+		(fp_line
+			(start -1.33 -1.1)
+			(end -1.33 1.1)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "bfa8a158-2afc-4acd-a1c2-6c26b4c86767")
+		)
+		(fp_line
+			(start -1.25 -1.1)
+			(end -1.33 -1.1)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "132bf1bc-2446-4992-b005-de6cbe466165")
+		)
+		(fp_line
+			(start 1.25 -1.1)
+			(end 1.25 -1.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "05dc3909-a7b9-4168-9191-f88894623991")
+		)
+		(fp_line
+			(start 1.33 -1.1)
+			(end 1.25 -1.1)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "d8c3bab5-bb75-4695-8f40-14dd7b6114a6")
+		)
+		(fp_line
+			(start -1.25 -1.25)
+			(end -1.25 -1.1)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "f9a6a9cd-5502-4645-8e4b-2bf59b477295")
+		)
+		(fp_line
+			(start 1.25 -1.25)
+			(end -1.25 -1.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "8adc76f0-5f11-4c91-ac59-b447ca0fd305")
+		)
+		(fp_poly
+			(pts
+				(xy -1 0.5) (xy -1 -1) (xy 1 -1) (xy 1 1) (xy -0.5 1)
+			)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "94566d60-3fc8-435d-b8b6-85cb930376d6")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(uuid "1fd0a7c5-da8e-4996-84ca-554fe9057b6c")
+			(effects
+				(font
+					(size 0.5 0.5)
+					(thickness 0.08)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "" smd roundrect
+			(at 0 -0.4 90)
+			(size 0.81 0.64)
+			(layers "B.Paste")
+			(roundrect_rratio 0.25)
+			(uuid "e4185c26-f31b-4125-86de-40ee08ac9bc2")
+		)
+		(pad "" smd roundrect
+			(at 0 0.4 90)
+			(size 0.81 0.64)
+			(layers "B.Paste")
+			(roundrect_rratio 0.25)
+			(uuid "6d3efe34-aa03-45bc-9189-cfb4c815fa3a")
+		)
+		(pad "1" smd roundrect
+			(at -0.8875 0.65 90)
+			(size 0.375 0.4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "+3.3V")
+			(uuid "ac45472d-3508-4569-ad54-8bfcd3bc0c6f")
+		)
+		(pad "2" smd roundrect
+			(at -0.8875 0 90)
+			(size 0.375 0.4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "+3.3V")
+			(uuid "8d126efa-30f0-4d8e-bf05-b417b790fd22")
+		)
+		(pad "3" smd roundrect
+			(at -0.8875 -0.65 90)
+			(size 0.375 0.4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "GND")
+			(uuid "a6922120-f319-4407-bd44-55fb745f4ab6")
+		)
+		(pad "4" smd roundrect
+			(at 0.8875 -0.65 90)
+			(size 0.375 0.4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "+4v5")
+			(uuid "64d6299e-1135-4ed4-962b-1acdc7ee5dad")
+		)
+		(pad "5" smd roundrect
+			(at 0.8875 0 90)
+			(size 0.375 0.4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "GND")
+			(uuid "411e2500-9665-435f-b0cd-0ec17da54e8e")
+		)
+		(pad "6" smd roundrect
+			(at 0.8875 0.65 90)
+			(size 0.375 0.4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "+4v5")
+			(uuid "64f0ab4d-98e4-42d9-a05d-47d7893bf309")
+		)
+		(pad "7" smd rect
+			(at 0 0 90)
+			(size 1 1.6)
+			(property pad_prop_heatsink)
+			(layers "B.Cu" "B.Mask")
+			(net "GND")
+			(zone_connect 2)
+			(uuid "afe27c4b-899c-4ddf-a099-b5eb2db462b5")
+		)
+		(embedded_fonts no)
+		(model "${OPENDRONE_LIB}/3dmodel/WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -20802,7 +20954,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "${KIPRJMOD}/KiCad-Library/datasheet/TYPE-C16PQTWT.pdf"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -21743,7 +21895,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "AF0201FR-076K49L"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -21757,7 +21909,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "YAGEO"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -22092,7 +22244,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://lcsc.com/product-detail/Schottky-Barrier-Diodes-SBD_Diodes-Incorporated-SDM02U30LP3-7B_C151629.html"
+		(property "Datasheet" "${KIPRJMOD}/KiCad-Library/datasheet/SDM02U30LP3-7B.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -22302,7 +22454,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C2876045.pdf"
+		(property "Datasheet" "${KIPRJMOD}/KiCad-Library/datasheet/TLV7031.pdf"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -22339,7 +22491,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "TI(德州仪器)"
+		(property "Manufacturer" "Texas Instruments"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -22868,7 +23020,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C76928"
+		(property "LCSC" "C76939"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -22882,7 +23034,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM033R60J104KE19D"
+		(property "MPN" "GRM033R61E104KE14D"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -23432,7 +23584,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://lcsc.com/product-detail/New-Arrivals_SOFNG-TF-021B-H265_C498185.html"
+		(property "Datasheet" "${KIPRJMOD}/KiCad-Library/datasheet/TF-021B-H265.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -23466,6 +23618,30 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "SOFNG"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "95d4f06d-a8aa-452b-a227-f04bb82e95a4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "TF-021B-H265"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "a1a5d17b-b365-4eaa-aefc-6fd730496241")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 				(justify mirror)
 			)
@@ -23748,7 +23924,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C7463385.html"
+		(property "Datasheet" "${KIPRJMOD}/KiCad-Library/datasheet/COS8051SOT.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -24089,7 +24265,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "RC0201FR-07510RL"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -24103,7 +24279,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "YAGEO"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -24209,6 +24385,136 @@
 				(xyz 0 0 0)
 			)
 		)
+	)
+	(footprint "OpenDrone:MouseBite-Slot-Jumper_0201"
+		(layer "B.Cu")
+		(uuid "eccb0b06-ee2f-4894-8e2e-1057784634c9")
+		(at 169.24784 75.864856)
+		(descr "Jumper for Mouse slot. SMD 0201 (0603 Metric)")
+		(tags "mousebite resistor jumper")
+		(property "Reference" "JP1"
+			(at 1.05 0 270)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "bf622270-70bc-4713-822a-de06c6eaec19")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "SolderJumper_2_Open"
+			(at -1.05 0 270)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "464efff3-d1c3-4efe-8742-c517c4b0cfd2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2709461a-68b7-422d-8a2b-49a106f6370c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Solder jumper, open by default"
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "fb6e06b4-5170-4400-8187-8cf3f9f9213f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/e8ddc219-4a16-40b0-9f20-756a7d038611/34459170-fe4d-424e-a3ea-c19de7b5f033")
+		(attr smd board_only exclude_from_pos_files exclude_from_bom dnp)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -0.3 0.65)
+			(end 0.3 -0.65)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "651a1875-7c02-4a0c-ad94-2ab7339367ca")
+		)
+		(fp_line
+			(start -0.15 -0.3)
+			(end -0.15 0.3)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "f66aca1e-b2f7-403d-b04e-bc38e0d2671e")
+		)
+		(fp_line
+			(start -0.15 0.3)
+			(end 0.15 0.3)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "03db0159-b725-42c6-bb7f-f4b211828342")
+		)
+		(fp_line
+			(start 0.15 -0.3)
+			(end -0.15 -0.3)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "2df96bdc-ae47-49c0-8f7b-518ec2c18f0c")
+		)
+		(fp_line
+			(start 0.15 0.3)
+			(end 0.15 -0.3)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "28d7796f-3973-4bba-985e-f16bf6ecd836")
+		)
+		(pad "1" smd roundrect
+			(at 0 0.32)
+			(size 0.4 0.46)
+			(layers "B.Cu" "B.Mask")
+			(roundrect_rratio 0.25)
+			(net "/PADS/U1RX")
+			(uuid "65cfd779-9c98-4bb7-8c98-a0b7a796d1bb")
+		)
+		(pad "2" smd roundrect
+			(at 0 -0.32)
+			(size 0.4 0.46)
+			(layers "B.Cu" "B.Mask")
+			(roundrect_rratio 0.25)
+			(net "Net-(JP1-B)")
+			(uuid "4271c4ac-b506-45dd-a015-68637680d0f2")
+		)
+		(embedded_fonts no)
 	)
 	(footprint "Capacitor_SMD:C_0201_0603Metric"
 		(layer "B.Cu")
@@ -24479,7 +24785,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C76928"
+		(property "LCSC" "C76939"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -24493,7 +24799,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM033R60J104KE19D"
+		(property "MPN" "GRM033R61E104KE14D"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -24641,7 +24947,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://lcsc.com/product-detail/Others_JST-Sales-America__JST-Sales-America-SM08B-SRSS-TB-LF-SN_C160407.html"
+		(property "Datasheet" "${KIPRJMOD}/KiCad-Library/datasheet/JST-SH-SR-Series.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
