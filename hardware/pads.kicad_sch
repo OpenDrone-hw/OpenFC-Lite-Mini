@@ -5026,7 +5026,7 @@
 		(in_bom no)
 		(on_board yes)
 		(in_pos_files no)
-		(dnp no)
+		(dnp yes)
 		(uuid "34459170-fe4d-424e-a3ea-c19de7b5f033")
 		(property "Reference" "JP1"
 			(at 181.61 50.8 0)
