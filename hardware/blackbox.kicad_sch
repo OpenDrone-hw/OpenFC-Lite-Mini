@@ -834,9 +834,9 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "2"
+	(text "${REV}"
 		(exclude_from_sim no)
-		(at 182.88 131.318 0)
+		(at 182.0799 131.318 0)
 		(effects
 			(font
 				(size 1.778 1.778)
@@ -844,6 +844,7 @@
 				(bold yes)
 				(color 0 0 0 1)
 			)
+			(justify left)
 		)
 		(uuid "1415a971-837e-47eb-b673-048ca23f2aec")
 	)
@@ -860,7 +861,7 @@
 		)
 		(uuid "59aacea0-5d4b-4dd1-b8b7-2475eb0c13c7")
 	)
-	(text "06/06/2026"
+	(text "${REV_DATE}"
 		(exclude_from_sim no)
 		(at 128.524 131.318 0)
 		(effects
@@ -1339,7 +1340,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1ec1adf4-cd1a-492a-816f-22ff8bdb6a5a")
-		(property "Reference" "Card1"
+		(property "Reference" "Card2"
 			(at 72.39 77.47 0)
 			(hide yes)
 			(show_name no)
