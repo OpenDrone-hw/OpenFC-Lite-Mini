@@ -607,7 +607,7 @@
 		)
 		(uuid "1899f3d4-0800-4ec5-a4f9-e49a9926e522")
 	)
-	(text "5V BUCK\n10V BUCK\n3V3 LDO\n1V8 LDO\n5V MUX\n"
+	(text "5V BUCK\n10V BUCK\n3V3 LDO\n1V8 LDO\nDIODE-OR\n"
 		(exclude_from_sim no)
 		(at 45.085 93.345 0)
 		(effects
@@ -633,7 +633,7 @@
 		)
 		(uuid "a675ce5e-9591-4176-95b5-18f1e6285aba")
 	)
-	(text "RP2354B + Peripherals"
+	(text "RP2354A + Peripherals"
 		(exclude_from_sim no)
 		(at 132.969 128.143 0)
 		(effects

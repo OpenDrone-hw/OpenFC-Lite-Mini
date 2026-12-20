@@ -2219,7 +2219,7 @@
 		)
 		(uuid "644e0342-87ae-4017-94c0-73bf2e29d6a9")
 	)
-	(text "75R input terminatiom"
+	(text "75R input termination"
 		(exclude_from_sim no)
 		(at 83.312 116.078 0)
 		(effects
