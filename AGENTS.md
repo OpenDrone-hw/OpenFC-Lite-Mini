@@ -54,13 +54,14 @@ reverse-polarity protection.
 | OSD pixel switch | U18 | SN74LVC1G3157DTBR | C2673087 | SPDT analog switch |
 | microSD slot | Card1 | TF-021B-H265 | C498185 | smaller footprint |
 
-U9 is a shared LGA-14 3.0 x 2.5 mm land pattern for Bosch BMI2xx, TDK
-ICM-4xxxx and ST LSM6D parts. The parts do not share pin functions:
-before a swap, check pins 2, 3, 9, 10 and 11 against the datasheet, because it
-can need net and layout changes.
-Rev3.3 grounds pins 2 and 3; for the fitted BMI270, [Bosch table 22, second footnote](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.PDF#page=135)
-asks for VDDIO or open on these unused auxiliary pins and excludes ground.
-Pins 10 and 11 are open. Pin 9 (INT2 on the BMI270, CLKIN on the ICM-42688-P)
+U9 is a shared LGA-14 3.0 x 2.5 mm land pattern. Pins 2, 3, 10 and 11 are open
+and pin 7 is on GND, which is in spec for the Bosch BMI270 and the TDK
+ICM-426xx and ICM-456xx: all accept these pins open, and
+[Bosch table 22, second footnote](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.PDF#page=135)
+forbids ground on pins 2 and 3. Rev3.3 and earlier ground pins 2 and 3. ST
+LSM6D parts fit the land pattern but want pins 2 and 3 on VDDIO or GND.
+
+Pin 9 (INT2 on the BMI270, CLKIN on the ICM-42688-P)
 is the only pad on `/IMU/CLKIN`, so an ICM-42688-P runs without clock sync.
 
 ## Connectors and I/O
@@ -103,7 +104,8 @@ exist here.
   rail. Do not merge them to save a regulator.
 - RP2350 core buck placement follows the RP2350 datasheet, section 6.3.8.1:
   L4 and its input and output capacitors stay tight to U10, with copper pulled
-  back under the switch node.
+  back under the switch node. L4's polarity dot sits at pad 1, the +1.1 V end
+  (RP2350 datasheet figures 23 and 25).
 
 ## Firmware
 
