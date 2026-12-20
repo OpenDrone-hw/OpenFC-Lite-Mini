@@ -160,7 +160,7 @@ Bench debugging notes:
 | Maintainer | @Just4Stan (Discord: juststan_) |
 | KiCad project | `hardware/OpenFC.kicad_pro` |
 | Root schematic | `hardware/OpenFC.kicad_sch` plus sub-sheets `rp2350a`, `power`, `imu`, `osd`, `blackbox`, `pads` |
-| Board | `hardware/OpenFC.kicad_pcb`, 6 layers, 1.0 mm KiCad model, 1.6 mm nominal PCB |
+| Board | `hardware/OpenFC.kicad_pcb`, 6 layers, 1.6 mm |
 | Design rules | `hardware/OpenFC.kicad_dru`, canonical block, no board-specific rules |
 | Board setup | 0.1 mm clearance and track, via 0.35 on 0.20 drill |
 
