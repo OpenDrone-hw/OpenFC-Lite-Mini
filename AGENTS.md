@@ -113,8 +113,9 @@ exist here.
   rail. Do not merge them to save a regulator.
 - RP2350 core buck placement follows the RP2350 datasheet, section 6.3.8.1:
   L4 and its input and output capacitors stay tight to U10, with copper pulled
-  back under the switch node. L4's polarity dot sits at pad 1, the +1.1 V end
-  (RP2350 datasheet figures 23 and 25).
+  back under the switch node. L4's polarity dot marks pad 1, the +1.1 V end
+  (RP2350 datasheet figures 23 and 25). It sits off the outer corner of pad 1,
+  toward the USB1 locating hole, because the spot beside the pad overlaps C46.
 
 ## Firmware
 
