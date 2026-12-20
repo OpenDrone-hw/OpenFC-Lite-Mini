@@ -41,7 +41,7 @@ reverse-polarity protection.
 +4v5 only charges through the two diodes, so a spike on it (USB hot-plug
 ringing, buck overshoot) stays until the loads drain it. U7 is a TLV767,
 rated 16 V in (18 V absolute maximum), and the low-noise LP5912 for the
-gyro takes its input from +3.3V, with C2 (1 uF) at its input. Rev3.3
+gyro takes its input from +3.3V, with C2 (4.7 uF) at its input. Rev3.3
 fed both LDOs from +4v5 with LP5912s (7 V absolute maximum); field units
 failed with the LDO shorted input to output.
 
