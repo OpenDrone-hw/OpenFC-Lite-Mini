@@ -27,8 +27,8 @@ Serial capacity is three UARTs, two hardware and one synthesised with PIO.
 ```
 +BATT (3S-6S) ─┬─► U3 10V buck +10V ─► VTX
                └─► U4 5V buck ─► +5V ─► D6 ─┐
-                                            ├─► +4v5 ─┬─► U7 3.3V LDO ─► MCU IO, IMU IO, microSD, OSD
-+5V_USB ────────────────────────► D10 ──────┘         └─► U12 1.8V LDO ─► IMU
+                                            ├─► +4v5 ─► U7 3.3V LDO (TLV76733) ─► +3.3V ─┬─► MCU IO, IMU IO, microSD, OSD
++5V_USB ────────────────────────► D10 ──────┘                                            └─► U12 1.8V LDO (LP5912) ─► IMU
 
 +3.3V ─► RP2354 internal switcher ─► +1.1V core
 ```
@@ -38,6 +38,13 @@ diode-OR battery and USB into +4v5 with no pass element, and the external 5 V
 pads hang directly on the buck output, so USB never back-feeds them. The 4V5 pads (J5 and J40) sit on +4v5 itself. There is no
 reverse-polarity protection.
 
++4v5 only charges through the two diodes, so a spike on it (USB hot-plug
+ringing, buck overshoot) stays until the loads drain it. U7 is a TLV767,
+rated 16 V in (18 V absolute maximum), and the low-noise LP5912 for the
+gyro takes its input from +3.3V, with C2 (1 uF) at its input. Rev3.3
+fed both LDOs from +4v5 with LP5912s (7 V absolute maximum); field units
+failed with the LDO shorted input to output.
+
 ## Key parts
 
 | Function | Ref | Part | LCSC | Note |
@@ -46,8 +53,8 @@ reverse-polarity protection.
 | IMU | U9 | BMI270 | C2836813 | SPI1, INT1 on GPIO9 |
 | 10 V buck | U3 | LMR51430YFDDCR | C5219261 | 3 A, switched rail |
 | 5 V buck | U4 | LMR51430YFDDCR | C5219261 | 3 A, always on |
-| 3.3 V LDO | U7 | LP5912-3.3DRVR | C524780 | 500 mA, fed from +4v5 |
-| 1.8 V LDO | U12 | LP5912-1.8DRVR | C2876234 | IMU analog supply |
+| 3.3 V LDO | U7 | TLV76733DRVR | C2848334 | 16 V in, feeds the gyro LDO |
+| 1.8 V LDO | U12 | LP5912-1.8DRVR | C2876234 | IMU analog supply, fed from +3.3V |
 | Power-OR | D6, D10 | DSK24 | C64890 | +5V_BUCK and +5V_USB into +4v5 |
 | OSD video buffer | U1 | COS8051SOT | C7463385 | op-amp |
 | OSD sync separator | U2 | TLV7031DPWR | C2876045 | comparator |
