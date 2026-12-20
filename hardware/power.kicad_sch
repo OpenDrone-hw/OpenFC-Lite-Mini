@@ -2840,7 +2840,7 @@
 		)
 		(uuid "2384a39b-7828-417e-9a16-63b5f47b2d72")
 	)
-	(text "5V Power MUX"
+	(text "Diode-OR to +4v5"
 		(exclude_from_sim no)
 		(at 55.88 132.08 0)
 		(effects
@@ -2878,9 +2878,9 @@
 		)
 		(uuid "818841ed-fb89-47a4-a93c-2e8822b36cbe")
 	)
-	(text "3.3V 0.5A MAIN LDO "
+	(text "3.3V 1A MAIN LDO"
 		(exclude_from_sim no)
-		(at 182.88 99.06 0)
+		(at 184 99.06 0)
 		(effects
 			(font
 				(size 2.54 2.54)
@@ -2890,7 +2890,7 @@
 		)
 		(uuid "84c63f9a-7734-458d-b48d-b8f807bb874e")
 	)
-	(text "Up to 6.5V input (5V)\nThermal Protection\nShort circuit protection\nReverse current protection\nLow noise for RF and analog circuits"
+	(text "2.5 - 16V input (fed from +4v5)\nThermal shutdown, foldback current limit\nNo reverse-current protection\nLow noise for RF and analog circuits"
 		(exclude_from_sim no)
 		(at 163.068 108.458 0)
 		(effects

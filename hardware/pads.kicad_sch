@@ -5030,13 +5030,14 @@
 		(dnp yes)
 		(uuid "34459170-fe4d-424e-a3ea-c19de7b5f033")
 		(property "Reference" "JP1"
-			(at 181.61 50.8 0)
+			(at 177.8 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "SolderJumper_2_Open"

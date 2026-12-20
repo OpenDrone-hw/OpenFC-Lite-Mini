@@ -540,7 +540,7 @@
 			(uuid "3c976a56-24d9-4975-87bf-fda69d4363aa")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_LGA.3dshapes/Bosch_LGA-14_3x2.5mm_P0.5mm.step"
+		(model "${KIPRJMOD}/lib.3dshapes/Bosch_LGA-14_3x2.5mm_P0.5mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -652,8 +652,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center -0.9 1.4)
-			(end -0.9 1.53)
+			(center -1.915 -0.97)
+			(end -1.915 -0.84)
 			(stroke
 				(width 0.25)
 				(type solid)
@@ -714,7 +714,7 @@
 			(uuid "459658f6-54b6-4e89-9cba-e6c568bb1e7d")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Murata_DFE201610P.step"
+		(model "${KIPRJMOD}/lib.3dshapes/L_Murata_DFE201610P.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -906,7 +906,7 @@
 			(uuid "ecd8b1e0-0067-467a-84b0-814286ff9322")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1100,7 +1100,7 @@
 			(uuid "05aa6647-29a2-4d8e-a549-96034da62ec8")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1292,7 +1292,7 @@
 			(uuid "37c992c6-a1de-45a6-9bcc-c2413b16515a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1576,7 +1576,7 @@
 			(uuid "02147ef3-8219-4399-a6bf-c3253328db2f")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1754,7 +1754,7 @@
 			(uuid "ba8a3b6e-975c-40e9-952f-dec8c401c16e")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0402_1005Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1956,7 +1956,7 @@
 			(uuid "279f5a0c-3240-4f30-8761-83f1a927a324")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0402_1005Metric.step"
+		(model "${KIPRJMOD}/lib.3dshapes/LED_0402_1005Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -2158,7 +2158,7 @@
 			(uuid "33c4e8a6-e644-446e-b848-32cb81642040")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0402_1005Metric.step"
+		(model "${KIPRJMOD}/lib.3dshapes/LED_0402_1005Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -2350,7 +2350,7 @@
 			(uuid "6f19709f-deb4-4522-a419-0eedc7f9af30")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -2634,7 +2634,7 @@
 			(uuid "6cbeff30-d716-4dc9-aa83-217688f38842")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -2836,7 +2836,7 @@
 			(uuid "a81a4572-5069-4992-aa00-88f047104dd2")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0402_1005Metric.step"
+		(model "${KIPRJMOD}/lib.3dshapes/LED_0402_1005Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3212,7 +3212,7 @@
 			(uuid "c5e3826d-9988-43ee-be87-8464b92955f2")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4563,7 +4563,7 @@
 			(uuid "d6b06bbe-0705-4f6e-adbd-1298c78826d5")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4738,7 +4738,7 @@
 			(uuid "284127de-2ae3-4cb8-aee1-a86c39cb43a8")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0402_1005Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -5022,7 +5022,7 @@
 			(uuid "f82afee2-e37f-4b84-bdd2-0561bb212601")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -5214,7 +5214,7 @@
 			(uuid "4cd46512-0399-48ad-87f8-81714376a089")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6041,7 +6041,7 @@
 			(uuid "de973be8-0da2-4489-80d1-0ab70dabf3d8")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6325,7 +6325,7 @@
 			(uuid "5432df36-fe29-4b7b-b371-c8bcd876d59e")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6517,7 +6517,7 @@
 			(uuid "708e9d7b-8729-4f93-8099-1776bc6b376e")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7079,7 +7079,7 @@
 			(uuid "ce01b927-d6e1-4c36-9faf-097cb243db4f")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7717,7 +7717,7 @@
 			(uuid "f578d782-0aeb-4a9f-9a69-f4fd79e731da")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0402_1005Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8341,7 +8341,7 @@
 			(uuid "13c610de-3d69-4e67-8e1c-2a07c3fdaef5")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0402_1005Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8727,7 +8727,7 @@
 			(uuid "8dfdd1f1-2c20-41c2-af88-4a8930ce20fc")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0402_1005Metric.step"
+		(model "${KIPRJMOD}/lib.3dshapes/LED_0402_1005Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8929,7 +8929,7 @@
 			(uuid "fe85c876-0270-40de-ac02-2aca54c3ef91")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0402_1005Metric.step"
+		(model "${KIPRJMOD}/lib.3dshapes/LED_0402_1005Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -9213,7 +9213,7 @@
 			(uuid "516a2d6a-d6b3-4226-bcaa-64b0f657c787")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -9405,7 +9405,7 @@
 			(uuid "61c56222-0c4e-4fd7-915b-6ed0e18f332a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -9781,7 +9781,7 @@
 			(uuid "7c7e9855-9435-4897-8434-de4603222022")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10065,7 +10065,7 @@
 			(uuid "d810e85c-4527-474c-9319-20171849f9af")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10259,7 +10259,7 @@
 			(uuid "2cb751d1-487d-4da1-8607-c6a3793464eb")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10451,7 +10451,7 @@
 			(uuid "7f736ef2-850f-453e-a839-f43d4600de05")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10643,7 +10643,7 @@
 			(uuid "679b0844-07f1-43f7-8fe7-bb090870507b")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10835,7 +10835,7 @@
 			(uuid "543fa8a3-3fce-4fb4-ab17-990993ac8f33")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -11027,7 +11027,7 @@
 			(uuid "c8cbcd54-d85a-4b60-b3da-6e65f08a4d97")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -11297,7 +11297,7 @@
 			(uuid "1ee5619c-e818-4a31-b71f-3be3dfeb203c")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0402_1005Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -11489,7 +11489,7 @@
 			(uuid "612bc3d6-6165-46aa-9879-98a2a87fa46f")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -11696,7 +11696,7 @@
 			(uuid "0bee5016-eada-4a3f-ae90-3b358783079f")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/TSOT-23-6.step"
+		(model "${KIPRJMOD}/lib.3dshapes/TSOT-23-6.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -11883,7 +11883,7 @@
 			(uuid "efc09fa1-027d-4325-8a83-ec85899d9fc3")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12084,7 +12084,7 @@
 			(uuid "63dc94dd-da84-464f-8312-0da1f2a99e8d")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12244,7 +12244,7 @@
 			(uuid "27be825c-2378-4ec9-83d5-6ac3725ea0e0")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Changjiang_FTC303020D.step"
+		(model "${KIPRJMOD}/lib.3dshapes/L_Changjiang_FTC303020D.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12445,7 +12445,7 @@
 			(uuid "87545baa-e595-42a9-a5a6-812730fe5cd1")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12658,7 +12658,7 @@
 			(uuid "7ff9a618-9c26-461e-9be7-7ff5cc179d54")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal.step"
+		(model "${KIPRJMOD}/lib.3dshapes/JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12859,7 +12859,7 @@
 			(uuid "f7864f05-e60c-4eff-b30c-0a171d9eeb31")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -13060,7 +13060,7 @@
 			(uuid "3b82f6f5-b70c-4673-ba23-ec5ae337be6a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -13247,7 +13247,7 @@
 			(uuid "23b3761c-dcbc-4725-8ffd-20b91aef7a41")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0603_1608Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -13448,7 +13448,7 @@
 			(uuid "1166a8b3-acc0-4137-b135-cd7031f0bf6f")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -13649,7 +13649,7 @@
 			(uuid "ce9cf906-56b5-4e01-b441-17e1e3643566")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -13836,7 +13836,7 @@
 			(uuid "96cf67ab-bcbd-45a2-9578-614a92355b6b")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0402_1005Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14039,7 +14039,7 @@
 			(uuid "8bf86894-a01a-4010-b195-f0ef60691cab")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123.step"
+		(model "${KIPRJMOD}/lib.3dshapes/D_SOD-123.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14240,7 +14240,7 @@
 			(uuid "5038b79a-f28a-4af9-ac09-13b0fea948e8")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14629,7 +14629,7 @@
 			(uuid "1adbce77-695c-40b1-86ca-939d7c47ddd4")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0402_1005Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14830,7 +14830,7 @@
 			(uuid "b8878e88-dd9a-438a-a417-e1da96a1e7ce")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -15017,7 +15017,7 @@
 			(uuid "294a43ea-d39e-40cf-883f-039e950916e9")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -15220,7 +15220,7 @@
 			(uuid "8af3172e-20c7-4b0f-921b-80d9094e4edc")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123.step"
+		(model "${KIPRJMOD}/lib.3dshapes/D_SOD-123.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -15603,7 +15603,7 @@
 			(uuid "d60e0255-83ac-460a-8701-a5588a74147f")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -15763,7 +15763,7 @@
 			(uuid "7845b8f4-740b-4a7c-aa1d-529ddcef10ae")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Changjiang_FTC303020D.step"
+		(model "${KIPRJMOD}/lib.3dshapes/L_Changjiang_FTC303020D.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -15950,7 +15950,7 @@
 			(uuid "3d596be4-eb60-4836-a8dd-78169e9972ab")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0603_1608Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -16344,7 +16344,7 @@
 			(uuid "8a895943-7b0b-46bc-bff9-7e4039070135")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -16545,7 +16545,7 @@
 			(uuid "94a3326e-0403-4a1c-98da-992824c26a1c")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -16746,7 +16746,7 @@
 			(uuid "e830924d-63c8-4fd5-a01f-f0f2c781966a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -16933,7 +16933,7 @@
 			(uuid "6e9f8869-018f-45ae-8933-05101334ab49")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0402_1005Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -17134,7 +17134,7 @@
 			(uuid "b7126e4b-6820-4dea-bd27-d86552649f05")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -17335,7 +17335,7 @@
 			(uuid "25831f61-19cb-4699-915f-a277f8cd406e")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -17542,7 +17542,7 @@
 			(uuid "6cd51477-3190-4365-8b81-56ac251dbdd4")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0402_1005Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -17729,7 +17729,7 @@
 			(uuid "7b3e0816-837c-4644-a109-8565db124e3a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0402_1005Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -17930,7 +17930,7 @@
 			(uuid "2e1f009b-d3d8-451c-a661-d6d849459ae3")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -18137,7 +18137,7 @@
 			(uuid "6f4f6eb2-9f6f-4a04-a485-f97453360a2e")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/TSOT-23-6.step"
+		(model "${KIPRJMOD}/lib.3dshapes/TSOT-23-6.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -18338,7 +18338,7 @@
 			(uuid "c5e63128-0233-4ce4-b6c2-e40eebf4d87a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -18870,7 +18870,7 @@
 			(uuid "4b331e88-09f2-4ea0-99b2-e2c14cc7c775")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -19073,7 +19073,7 @@
 			(uuid "b7630059-7051-42a3-b649-f00b17ed4880")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -19274,7 +19274,7 @@
 			(uuid "513d5859-4490-44ab-9def-6a448c49b0c5")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -19481,7 +19481,7 @@
 			(uuid "f9f5ac11-aaf1-4f16-8d5c-037464856cb3")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0402_1005Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -19682,7 +19682,7 @@
 			(uuid "1053d29b-093f-446f-a12c-034a2837b7a3")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -19883,7 +19883,7 @@
 			(uuid "fe7bc369-a951-48bf-a8aa-152290f1adba")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -20435,7 +20435,7 @@
 			(uuid "c483cf34-2061-4c14-9177-c72e116de2da")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -21022,7 +21022,7 @@
 			(uuid "ff5df53d-3a34-46a1-9e4c-e0c767699321")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0402_1005Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -21223,7 +21223,7 @@
 			(uuid "03b5610d-6340-4d63-a11c-358fd4764dce")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -21424,7 +21424,7 @@
 			(uuid "3bb2be09-73de-4b14-a191-da2acd4245c5")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -21625,7 +21625,7 @@
 			(uuid "3c8b5d65-1c7a-430f-ab48-e0c71d9e724a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -22270,7 +22270,7 @@
 			(uuid "bc8e84ab-5cf0-4f14-a0f2-327734f29270")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -22471,7 +22471,7 @@
 			(uuid "a5a12484-e911-4b01-800f-9dbd8119a728")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -22672,7 +22672,7 @@
 			(uuid "39e105a2-26df-4491-8e44-850a4be5b8f4")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -22873,7 +22873,7 @@
 			(uuid "81c4a396-9950-477e-ae70-1c6f358b2761")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -23312,7 +23312,7 @@
 			(uuid "7c9fa647-38be-44c8-b58e-932fb679f30f")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step"
+		(model "${KIPRJMOD}/lib.3dshapes/SOT-23-5.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -23515,7 +23515,7 @@
 			(uuid "682000f1-9857-4349-a1c5-86379ba76dcc")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -23858,7 +23858,7 @@
 			(uuid "ceb625d5-f79e-4364-8861-82177d92b094")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -24059,7 +24059,7 @@
 			(uuid "59775b23-0585-42d9-a36a-cb889c7e688d")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/C_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -24303,7 +24303,7 @@
 			(uuid "5fcdf4ec-b827-4815-a9e6-ae9b0029d993")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal.step"
+		(model "${KIPRJMOD}/lib.3dshapes/JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -24504,7 +24504,7 @@
 			(uuid "263be2e0-7afd-4576-9507-dee4d9989d6a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(model "${OPENDRONE_LIB}/3dmodel/R_0201_0603Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
