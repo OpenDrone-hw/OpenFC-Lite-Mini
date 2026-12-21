@@ -50,16 +50,18 @@ and download `OpenFC-Lite-Mini-<rev>-schematic.pdf` from its assets.
 Which build a board ships with, which file to install and how to update:
 [opendrone.be/guides/flash](https://opendrone.be/guides/flash).
 
-Official firmware: Betaflight 2026.12.x, target
-[`OPENFC_LITE_MINI`](https://github.com/betaflight/config/tree/master/configs/ODRO/OPENFC_LITE_MINI) (`ODRO`).
-
-The [rev3.3 UF2](firmware/OpenFC-Lite-Mini-rev3.3_betaflight_2026.6.3-d6939ca_cfg-3b9d568_OPENFC_LITE_MINI.uf2)
-here is an OpenDrone build of Betaflight 2026.6.3.
-
-If your board reports `OPENFC_LITE_MINI_RP2350A` (`OPDR`), it uses the earlier
-target name. The [archived 2026.6.3 build](firmware/archive/OpenFC-Lite-Mini-rev3.3_betaflight_2026.6.3-f5f05a4_cfg-673b338_OPENFC_LITE_MINI_RP2350A.uf2)
-and the ODRO build use the same 30 GPIO assignments. Their UF2 files differ.
+The file that page installs is the OpenDrone build of Betaflight 2026.6.3,
+target `OPENFC_LITE_MINI_RP2350A` (manufacturer `OPDR`), also kept here as the
+[rev3.3 UF2](firmware/OpenFC-Lite-Mini-rev3.3_betaflight_2026.6.3-f5f05a4_cfg-673b338_OPENFC_LITE_MINI_RP2350A.uf2).
+Boards passed QC with Betaflight 2026.12.0-alpha or this 2026.6.3 build: type
+`version` in the Betaflight CLI to see which one yours runs.
 See the [build and test notes](https://github.com/OpenDrone-hw/betaflight/blob/opendrone/2026.6/OPENDRONE.md).
+
+Upstream Betaflight names the board `OPENFC_LITE_MINI`
+([`ODRO`](https://github.com/betaflight/config/tree/master/configs/ODRO/OPENFC_LITE_MINI)),
+with the same 30 GPIO assignments but a different UF2. The
+[ODRO 2026.6.3 build](firmware/archive/OpenFC-Lite-Mini-rev3.3_betaflight_2026.6.3-d6939ca_cfg-3b9d568_OPENFC_LITE_MINI.uf2)
+in `firmware/archive/` did not go through board QC.
 
 ## Connectors
 
