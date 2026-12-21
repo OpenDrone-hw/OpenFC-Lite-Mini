@@ -201,5 +201,5 @@ The [OpenDrone board rules](https://github.com/OpenDrone-hw/.github/blob/main/CO
 ## By task
 
 - Render the board for the README: `$KPY <hardware-tooling>/hardware/kicad/render_board.py hardware/OpenFC.kicad_pcb --outdir images`, KiCad closed.
-- Fill MPN and Manufacturer fields from the LCSC numbers: `python3 hardware/tools/add_mpn_fields.py` (dry run; `--write` saves through kicad-skip, which cannot round-trip KiCad 10 schematics, so do not use `--write`).
+- Fill MPN and Manufacturer fields from the LCSC numbers: `python3 <OpenDrone-Tools>/kicad/add_mpn_fields.py hardware/OpenFC.kicad_sch` (dry run; `--write` edits through sexpdata and re-saves with `kicad-cli sch upgrade --force`, KiCad closed; then ERC and a netlist diff). `<OpenDrone-Tools>` is a checkout of [OpenDrone-Tools](https://github.com/OpenDrone-hw/OpenDrone-Tools).
 - Audit the schematic against this file: `python3 hardware/tools/audit_design.py` exports the netlist with kicad-cli, checks every MCU GPIO against the GPIO map above, ADC filter capacitors, SPI CS and I2C pull-ups, RUN and the blue status LED, and writes `hardware/tools/design_audit.md` (not committed); exit status 1 on a finding.
