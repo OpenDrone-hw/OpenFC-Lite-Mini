@@ -5123,7 +5123,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "Fenghua (FH)"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
