@@ -12,6 +12,7 @@
         "images/front.png",
         "images/back.png"
       ],
+      "stamp": "images/SOURCE.json",
       "sources": [
         "hardware/OpenFC.kicad_pcb",
         "hardware/lib.3dshapes",
