@@ -53,6 +53,7 @@ Which build a board ships with, which file to install and how to update:
 The file that page installs is the OpenDrone build of Betaflight 2026.6.3,
 target `OPENFC_LITE_MINI_RP2350A` (manufacturer `OPDR`), also kept here as the
 [rev3.3 UF2](firmware/OpenFC-Lite-Mini-rev3.3_betaflight_2026.6.3-f5f05a4_cfg-673b338_OPENFC_LITE_MINI_RP2350A.uf2).
+Despite its name it is the build flashed on both rev3.3 and rev3.4 boards.
 Boards passed QC with Betaflight 2026.12.0-alpha or this 2026.6.3 build: type
 `version` in the Betaflight CLI to see which one yours runs.
 See the [build and test notes](https://github.com/OpenDrone-hw/betaflight/blob/opendrone/2026.6/OPENDRONE.md).
