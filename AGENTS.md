@@ -119,17 +119,18 @@ exist here.
 
 ## Firmware
 
-The [rev3.3 UF2](README.md#firmware) uses Betaflight 2026.6.3, target
-`ODRO OPENFC_LITE_MINI`. The MCU target is `RP2350A` for the fitted RP2354A.
-SHA-256 `fa3d607f5fa90932e33db4090d8965c1a3cdc7d9d88f2b7744a75107ae22cca9`.
+The [rev3.3 UF2](README.md#firmware), the file opendrone.be installs, is
+Betaflight 2026.6.3, target `OPENFC_LITE_MINI_RP2350A` (manufacturer `OPDR`).
+The MCU target is `RP2350A` for the fitted RP2354A.
 
-- Firmware source [d6939ca](https://github.com/OpenDrone-hw/betaflight/tree/d6939ca84d12bfe4b0f56fbb3495af1af1c97d0f)
-  differs from `f5f05a4`, the commit the two test builds flew, only in
-  `OPENDRONE.md`. The [build notes](https://github.com/OpenDrone-hw/betaflight/blob/opendrone/2026.6/OPENDRONE.md)
+- Firmware source [f5f05a4](https://github.com/OpenDrone-hw/betaflight/tree/f5f05a4fce),
+  the commit of the 2026.6.3 QC build. The [build notes](https://github.com/OpenDrone-hw/betaflight/blob/opendrone/2026.6/OPENDRONE.md)
   cover the PICO fixes and BMI270 alignment backport. Keep the build options
   `USE_MAG USE_BARO`: a build with other options resets every setting.
-- Target [3b9d568](https://github.com/OpenDrone-hw/betaflight-config/blob/3b9d568418e1f9f9987ab29de2426f628fd30091/configs/ODRO/OPENFC_LITE_MINI/config.h)
-  retains all 30 GPIO assignments from the OPDR target `673b338`.
+- Target [673b338](https://github.com/OpenDrone-hw/betaflight-config/tree/673b3380f1)
+  (`OPDR OPENFC_LITE_MINI_RP2350A`). The upstream `ODRO OPENFC_LITE_MINI`
+  target (config `3b9d568`) keeps all 30 GPIO assignments; its 2026.6.3 build
+  (`d6939ca`, in `firmware/archive/`) did not go through board QC.
 
 Flashing and updating: [opendrone.be/guides/flash](https://opendrone.be/guides/flash).
 
