@@ -119,7 +119,8 @@ exist here.
 
 ## Firmware
 
-The [rev3.3 UF2](README.md#firmware), the file opendrone.be installs, is
+The [rev3.3 UF2](README.md#firmware), the file opendrone.be installs and the
+build flashed on rev3.3 and rev3.4 boards, is
 Betaflight 2026.6.3, target `OPENFC_LITE_MINI_RP2350A` (manufacturer `OPDR`).
 The MCU target is `RP2350A` for the fitted RP2354A.
 
