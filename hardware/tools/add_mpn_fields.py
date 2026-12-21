@@ -88,7 +88,6 @@ MPN_PREFIX_MAP: dict[str, str] = {
     "CL1": "Samsung Electro-Mechanics",
     # Passives - YAGEO
     "RC0": "YAGEO",
-    "RC-": "YAGEO",
     "AC0": "YAGEO",
     "CC0": "YAGEO",
     # Passives - Panasonic
@@ -101,6 +100,7 @@ MPN_PREFIX_MAP: dict[str, str] = {
     "TMK": "Taiyo Yuden",
     # Passives - FH (Fenghua)
     "0402B": "FH (Fenghua)",
+    "RC-01W": "Fenghua (FH)",  # Fenghua series (LCSC brand FH), not YAGEO
     # TDK
     "DEA": "TDK",
     # MCUs
