@@ -51,8 +51,8 @@ and download `OpenFC-Lite-Mini-<rev>-schematic.pdf` from its assets.
 Which build a board ships with, which file to install and how to update:
 [opendrone.be/guides/flash](https://opendrone.be/guides/flash).
 
-**Boards before rev3.4: connect the battery before you plug in USB**, or use a
-short USB cable. USB on its own can damage the 3.3 V and gyro regulators
+**Boards before rev3.4: connect the battery before you plug in USB.** USB on its
+own can damage the 3.3 V and gyro regulators
 ([#100](https://github.com/OpenDrone-hw/OpenFC-Lite-Mini/issues/100)). The revision is printed on
 the back of the board.
 
