@@ -24,6 +24,7 @@ mounting pattern, part of the incutec OpenDrone line.
 | Barometer | None |
 | Blackbox | microSD |
 | OSD | Analog and digital |
+| Analog VTX control | SmartAudio or IRC Tramp, on pad TP0 |
 | UARTs | 3 |
 | General-purpose I/O | 4 PWM-capable pins (GPIO22-25) on the 8-pin connector, bidirectional DShot in Betaflight |
 | RX | External, CRSF or SBUS |
@@ -76,6 +77,18 @@ USB-C is on the right. TX and RX are named from the controller's side.
 - **U8** is the lower six-pin socket. From left to right, pins 1-6 are
   switched 10 V, ground, TX0, RX0, ground and DJI SBUS.
   Pin 6 reaches the `RX1` pad only through solder jumper JP1, open as shipped.
+
+**Analog VTX control** (SmartAudio or IRC Tramp): solder the control wire to pad
+`TP0` and set PIO UART0 to `VTX (TBS SmartAudio)` or `VTX (IRC Tramp)` in the
+Ports tab. `TX0` and `TX1` do not work for this: the VTX answers on the same
+wire, and UART0 and UART1 cannot listen on their TX pin. A GPS then goes on
+`TX0` and `RX0`.
+
+These steps are for Betaflight 2026.6.3. Type `version` in the CLI tab to see
+what your board runs, and [update](https://opendrone.be/guides/flash) if it is
+another one. 2026.12.0-alpha sets each port in the tab of its function (Video
+Transmitter, GPS) and needs a Betaflight app from 2026.12 on to save it.
+2026.6.0-alpha cannot do SmartAudio or IRC Tramp on any port.
 
 ## Contributing
 
