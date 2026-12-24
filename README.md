@@ -83,6 +83,9 @@ USB-C is on the right. TX and RX are named from the controller's side.
   switched 10 V, ground, TX0, RX0, ground and DJI SBUS.
   Pin 6 reaches the `RX1` pad only through solder jumper JP1, open as shipped.
 
+The 10 V output (U8 pin 1 and the `10v` pad) is on as soon as the battery is
+connected, and off on USB power alone. Mode `USER1` in the Modes tab turns it off.
+
 **Analog VTX control** (SmartAudio or IRC Tramp): solder the control wire to pad
 `TP0` and set PIO UART0 to `VTX (TBS SmartAudio)` or `VTX (IRC Tramp)` in the
 Ports tab. `TX0` and `TX1` do not work for this: the VTX answers on the same
@@ -93,7 +96,8 @@ These steps are for Betaflight 2026.6.3. Type `version` in the CLI tab to see
 what your board runs, and [update](https://opendrone.be/guides/flash) if it is
 another one. 2026.12.0-alpha sets each port in the tab of its function (Video
 Transmitter, GPS) and needs a Betaflight app from 2026.12 on to save it.
-2026.6.0-alpha cannot do SmartAudio or IRC Tramp on any port.
+2026.6.0-alpha cannot do SmartAudio or IRC Tramp on any port. With 2026.12.0-alpha
+the 10 V output is always on and `USER1` does nothing.
 
 ## Contributing
 
