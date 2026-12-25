@@ -53,11 +53,6 @@ The board runs Betaflight. INAV, ArduPilot and PX4 have no release for it.
 Which build a board ships with, which file to install and how to update:
 [opendrone.be/guides/flash](https://opendrone.be/guides/flash).
 
-**Boards before rev3.4: connect the battery before you plug in USB.** USB on its
-own can damage the 3.3 V and gyro regulators
-([#100](https://github.com/OpenDrone-hw/OpenFC-Lite-Mini/issues/100)). The revision is printed on
-the back of the board.
-
 The file that page installs is the OpenDrone build of Betaflight 2026.6.3,
 target `OPENFC_LITE_MINI_RP2350A` (manufacturer `OPDR`), also kept here as the
 [rev3.3 UF2](firmware/OpenFC-Lite-Mini-rev3.3_betaflight_2026.6.3-f5f05a4_cfg-673b338_OPENFC_LITE_MINI_RP2350A.uf2).
