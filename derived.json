@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "design": [
+    "hardware/OpenFC.kicad_pcb",
+    ":(glob)hardware/*.kicad_sch",
+    "hardware/OpenFC.kicad_pro"
+  ],
+  "outputs": [
+    {
+      "name": "readme-renders",
+      "files": [
+        "images/front.png",
+        "images/back.png"
+      ],
+      "sources": [
+        "hardware/OpenFC.kicad_pcb",
+        "hardware/lib.3dshapes",
+        "hardware/KiCad-Library"
+      ],
+      "command": "$KPY $TOOLING/hardware/kicad/render_board.py hardware/OpenFC.kicad_pcb --top images/front.png --bottom images/back.png"
+    },
+    {
+      "name": "release",
+      "tag": "rev*",
+      "sources": [
+        "hardware/OpenFC.kicad_pcb",
+        ":(glob)hardware/*.kicad_sch",
+        "hardware/OpenFC.kicad_pro",
+        "hardware/lib.3dshapes",
+        "hardware/KiCad-Library"
+      ],
+      "command": "python3 $TOOLING/hardware/release/kicad_release.py hardware/OpenFC.kicad_pcb --approved-violations ../../_org-github/engineering/approved-violations.json --approval-key OpenFC-Lite-Mini/hardware/OpenFC"
+    },
+    {
+      "name": "web-board-art",
+      "repo": "../../web",
+      "files": [
+        "public/boards/openfc-lite-mini/board.svg",
+        "public/boards/openfc-lite-mini/front.png",
+        "public/boards/openfc-lite-mini/back.png",
+        "public/boards/openfc-lite-mini/components.json"
+      ],
+      "stamp": "public/boards/openfc-lite-mini/SOURCE.json",
+      "sources": [
+        "hardware/OpenFC.kicad_pcb",
+        "hardware/lib.3dshapes",
+        "hardware/KiCad-Library"
+      ],
+      "command": "node scripts/export-board-art.mjs $BOARD/hardware/OpenFC.kicad_pcb openfc-lite-mini"
+    },
+    {
+      "name": "web-3d",
+      "repo": "../../web",
+      "files": [
+        "public/models/od3/board-OpenFC-Lite-Mini.glb"
+      ],
+      "sources": [
+        "hardware/OpenFC.kicad_pcb",
+        "hardware/lib.3dshapes",
+        "hardware/KiCad-Library"
+      ],
+      "manual": "docs/hero-studio.md in the web repository (board STEP through the Onshape assembly)"
+    }
+  ]
+}
