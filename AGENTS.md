@@ -116,8 +116,9 @@ exist here.
 
 ## Firmware
 
-[Betaflight](https://github.com/betaflight/betaflight). Which build a board ships
-with and how to update: [opendrone.be/guides/flash](https://opendrone.be/guides/flash).
+[Betaflight](https://github.com/betaflight/betaflight). How to update:
+[opendrone.be/guides/flash](https://opendrone.be/guides/flash). Which builds boards shipped
+with: [opendrone.be/api/firmware.json](https://opendrone.be/api/firmware.json).
 The file: [README](README.md#firmware). Source, build and tests:
 [OPENDRONE.md](https://github.com/OpenDrone-hw/betaflight/blob/opendrone/2026.6/OPENDRONE.md).
 
