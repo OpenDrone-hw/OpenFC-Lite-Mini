@@ -50,22 +50,13 @@ and download `OpenFC-Lite-Mini-<rev>-schematic.pdf` from its assets.
 
 The board runs Betaflight. INAV, ArduPilot and PX4 have no release for it.
 
-Which build a board ships with, which file to install and how to update:
-[opendrone.be/guides/flash](https://opendrone.be/guides/flash).
+Which file to install and how to update: [opendrone.be/guides/flash](https://opendrone.be/guides/flash).
+Which builds boards shipped with: [opendrone.be/api/firmware.json](https://opendrone.be/api/firmware.json).
 
-The file that page installs is the OpenDrone build of Betaflight 2026.6.3,
-target `OPENFC_LITE_MINI_RP2350A` (manufacturer `OPDR`), also kept here as the
-[rev3.3 UF2](firmware/OpenFC-Lite-Mini-rev3.3_betaflight_2026.6.3-f5f05a4_cfg-673b338_OPENFC_LITE_MINI_RP2350A.uf2).
-Despite its name it is the build flashed on both rev3.3 and rev3.4 boards.
-Boards passed QC with Betaflight 2026.12.0-alpha or this 2026.6.3 build: type
-`version` in the Betaflight CLI to see which one yours runs.
-See the [build and test notes](https://github.com/OpenDrone-hw/betaflight/blob/opendrone/2026.6/OPENDRONE.md).
-
-Upstream Betaflight names the board `OPENFC_LITE_MINI`
-([`ODRO`](https://github.com/betaflight/config/tree/master/configs/ODRO/OPENFC_LITE_MINI)),
-with the same 30 GPIO assignments but a different UF2. The
-[ODRO 2026.6.3 build](firmware/archive/OpenFC-Lite-Mini-rev3.3_betaflight_2026.6.3-d6939ca_cfg-3b9d568_OPENFC_LITE_MINI.uf2)
-in `firmware/archive/` did not go through board QC.
+The same file is in [`firmware/`](firmware/), other builds in
+[`firmware/archive/`](firmware/archive/). Despite its name it is the build for both
+rev3.3 and rev3.4 boards. How it is built:
+[OPENDRONE.md](https://github.com/OpenDrone-hw/betaflight/blob/opendrone/2026.6/OPENDRONE.md#build).
 
 ## Connectors
 
@@ -84,7 +75,7 @@ USB-C is on the right. TX and RX are named from the controller's side.
 The 10 V output (U8 pin 1 and the `10v` pad) is on as soon as the battery is
 connected, and off on USB power alone. Mode `USER1` in the Modes tab turns it off.
 
-**Analog OSD**: Betaflight 2026.6.3 starts set up for a digital video system. In
+**Analog OSD**: Betaflight starts set up for a digital video system. In
 the OSD tab set Video Format to Auto, PAL or NTSC and save.
 
 **Analog VTX control** (SmartAudio or IRC Tramp): solder the control wire to pad
@@ -93,14 +84,12 @@ Ports tab. `TX0` and `TX1` do not work for this: the VTX answers on the same
 wire, and UART0 and UART1 cannot listen on their TX pin. A GPS then goes on
 `TX0` and `RX0`.
 
-These steps are for Betaflight 2026.6.3. Type `version` in the CLI tab to see
-what your board runs, and [update](https://opendrone.be/guides/flash) if it is
-another one. 2026.12.0-alpha sets each port in the tab of its function (Video
-Transmitter, GPS) and needs a Betaflight app from 2026.12 on to save it.
-2026.6.0-alpha cannot do SmartAudio or IRC Tramp on any port. With 2026.12.0-alpha
-the 10 V output is always on and `USER1` does nothing. With its build `d593400`
-the analog OSD stays blank while the LED strip is on
-([#86](https://github.com/OpenDrone-hw/OpenFC-Lite-Mini/issues/86)).
+These steps are for the build on [opendrone.be/guides/flash](https://opendrone.be/guides/flash).
+Type `version` in the CLI tab; if yours is another one, update. Known faults of
+older builds: [#86](https://github.com/OpenDrone-hw/OpenFC-Lite-Mini/issues/86)
+and OpenFC-Lite [#81](https://github.com/OpenDrone-hw/OpenFC-Lite/issues/81),
+[#124](https://github.com/OpenDrone-hw/OpenFC-Lite/issues/124). With
+2026.12.0-alpha the 10 V output is always on.
 
 ## Contributing
 

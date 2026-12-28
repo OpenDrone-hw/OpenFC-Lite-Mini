@@ -71,17 +71,14 @@ is the only pad on `/IMU/CLKIN`, so an ICM-42688-P runs without clock sync.
 
 ## Connectors and I/O
 
-| Connector | Part and contacts |
+| Connector | Part |
 |---|---|
-| P1, ESC | 8-pin JST SH, SM08B-SRSS-TB (C160407). 1 +BATT, 2 GND, 3 current sense, 4 telemetry (RP0), 5-8 M1-M4 (GPIO25 down to GPIO22) |
-| U8, VTX | 6-pin JST SH, SM06B-SRSS-TB (C160405). 1 switched +10V, 2 GND, 3 UART0 TX, 4 UART0 RX, 5 GND, 6 DJI SBUS (to UART1 RX through JP1) |
+| P1, ESC | 8-pin JST SH, SM08B-SRSS-TB (C160407) |
+| U8, VTX | 6-pin JST SH, SM06B-SRSS-TB (C160405) |
 | USB1 | 16-pin USB-C, full speed, for configuration and flashing |
 
-Everything else is solder pads (`pads` sheet).
-
-JP1, a solder jumper open by default, links VTX connector U8 pin 6 (DJI SBUS) to
-UART1 RX, the default Serial RX. Open, an ELRS receiver on UART1 works with the
-stock DJI cable; bridge it to take SBUS from the air unit instead.
+Pins and solder jumper JP1: [README](README.md#connectors). Everything else is
+solder pads (`pads` sheet).
 
 ### GPIO map
 
@@ -119,26 +116,14 @@ exist here.
 
 ## Firmware
 
-The [rev3.3 UF2](README.md#firmware), the file opendrone.be installs and the
-build flashed on rev3.3 and rev3.4 boards, is
-Betaflight 2026.6.3, target `OPENFC_LITE_MINI_RP2350A` (manufacturer `OPDR`).
-The MCU target is `RP2350A` for the fitted RP2354A.
+[Betaflight](https://github.com/betaflight/betaflight). How to update:
+[opendrone.be/guides/flash](https://opendrone.be/guides/flash). Which builds boards shipped
+with: [opendrone.be/api/firmware.json](https://opendrone.be/api/firmware.json).
+The file: [README](README.md#firmware). Source, build and tests:
+[OPENDRONE.md](https://github.com/OpenDrone-hw/betaflight/blob/opendrone/2026.6/OPENDRONE.md).
 
-- Firmware source [f5f05a4](https://github.com/OpenDrone-hw/betaflight/tree/f5f05a4fce),
-  the commit of the 2026.6.3 QC build. The [build notes](https://github.com/OpenDrone-hw/betaflight/blob/opendrone/2026.6/OPENDRONE.md)
-  cover the PICO fixes and BMI270 alignment backport. Keep the build options
-  `USE_MAG USE_BARO`: a build with other options resets every setting.
-- Target [673b338](https://github.com/OpenDrone-hw/betaflight-config/tree/673b3380f1)
-  (`OPDR OPENFC_LITE_MINI_RP2350A`). The upstream `ODRO OPENFC_LITE_MINI`
-  target (config `3b9d568`) keeps all 30 GPIO assignments; its 2026.6.3 build
-  (`d6939ca`, in `firmware/archive/`) did not go through board QC.
-
-Flashing and updating: [opendrone.be/guides/flash](https://opendrone.be/guides/flash).
-
-The LED strip runs on PIO1: on the default PIO2 the FB OSD program (31 of 32
-instructions) no longer fits next to it and the OSD stays blank. The LED pad is
-driven through Q6 (N-FET, 2.4k to 5 V), which inverts the signal, hence
-`ENABLE_LED_STRIP_INVERSION`.
+The LED pad is driven through Q6 (N-FET, 2.4k to 5 V), which inverts the signal,
+hence `ENABLE_LED_STRIP_INVERSION`.
 
 Bench debugging notes:
 
@@ -150,11 +135,6 @@ Bench debugging notes:
   tested gave about 16,300 low pulses/s, most 4-6 us wide) and on OSD_EN
   while the PIO draws. Driving OSD_EN and OSD_W high from SIO turns the whole picture grey,
   which checks U18 and the buffer.
-- The sync stage compares the clamped video against 0 V (U2 IN- on GND, D9
-  Schottky clamp) with a TLV7031, a 315 nA comparator with a typical
-  propagation delay of 3 us (TI datasheet). It gave a clean sync train with the camera tested, but its
-  margin with low-amplitude cameras was not measured. A biased threshold or a
-  faster comparator is the change to consider in a later revision.
 
 ## Repo
 
@@ -163,9 +143,8 @@ Bench debugging notes:
 | Maintainer | @Just4Stan (Discord: juststan_) |
 | KiCad project | `hardware/OpenFC.kicad_pro` |
 | Root schematic | `hardware/OpenFC.kicad_sch` plus sub-sheets `rp2350a`, `power`, `imu`, `osd`, `blackbox`, `pads` |
-| Board | `hardware/OpenFC.kicad_pcb`, 6 layers, 1.6 mm |
-| Design rules | `hardware/OpenFC.kicad_dru`, canonical block, no board-specific rules |
-| Board setup | 0.1 mm clearance and track, via 0.35 on 0.20 drill |
+| Board | `hardware/OpenFC.kicad_pcb` |
+| Design rules | `hardware/OpenFC.kicad_dru`, the template rules |
 
 **The project is called `OpenFC` here and in [OpenFC Lite 30x30](https://github.com/OpenDrone-hw/OpenFC-Lite)**,
 the 30.5 x 30.5 mm RP2354B sibling: check which repo you are in before importing
@@ -188,19 +167,8 @@ The [OpenDrone board rules](https://github.com/OpenDrone-hw/.github/blob/main/CO
 
 ## Revisions
 
-| Rev | Date | Change |
-|---|---|---|
-| Rev3.4 | 2026-12-20 | TLV76733 3.3 V LDO (16 V in) and gyro LDO fed from +3.3V, C2 4.7 uF. IMU pins 2 and 3 open. JP1 solder jumper for DJI SBUS. PG LED pull-up R34 on +3.3V. L4 polarity dot at pad 1. 1.6 mm stackup. Export `OpenFC-Lite-Mini-rev3.4`. |
-| Rev3.3 | 2026-08-25 | Export `OpenFC-Lite-Mini-rev3.3`. Silkscreen brand: incutec. |
-| Rev3.2 | 2026-08-18 | Export `OpenFC-Lite-Mini-rev3.2`. |
-| Rev3.1 | 2026-08-14 | TPS2116 mux replaced by the DSK24 diode-OR into +4v5. |
-| Rev3 | 2026-08-11 | LDO/IMU swap, pad attribute fixes. |
-| Rev2 | 2026-08-06 | Flown. |
-| Rev1 |  | First prototype, bench tested. Untagged. |
+Per revision, with what changed: [releases](https://github.com/OpenDrone-hw/OpenFC-Lite-Mini/releases).
 
 ## By task
 
-- Render the board for the README: `$KPY <hardware-tooling>/hardware/kicad/render_board.py hardware/OpenFC.kicad_pcb --outdir images`, KiCad closed.
-- After a board change, list what is now stale (README renders, release, web board art and 3D, production pack): `python3 <hardware-tooling>/hardware/derived_check.py .`; outputs, their sources and the command that regenerates each are in `derived.json`.
-- Fill MPN and Manufacturer fields from the LCSC numbers: `python3 hardware/tools/add_mpn_fields.py` (dry run; `--write` saves through kicad-skip, which cannot round-trip KiCad 10 schematics, so do not use `--write`).
 - Audit the schematic against this file: `python3 hardware/tools/audit_design.py` exports the netlist with kicad-cli, checks every MCU GPIO against the GPIO map above, ADC filter capacitors, SPI CS and I2C pull-ups, RUN and the blue status LED, and writes `hardware/tools/design_audit.md` (not committed); exit status 1 on a finding.
