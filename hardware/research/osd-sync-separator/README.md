@@ -13,9 +13,6 @@ tip, so a low-sync or double-terminated camera never crosses it. Two fixes are p
 | (a) Bodge on the same footprints | Clamp to about +0.4 V, 1 Mohm bleed, threshold from a matched second diode about 60 to 70 mV above the tip, fast push-pull comparator |
 | (b) Robust | Dedicated separator LMH1980 with CSOUT direct to the GPIO |
 
-Recommended order in the notes: scope the sync pin first, then bodge (a) on one board, and move to the dedicated
-separator in the next revision only if a camera still fails.
-
 ## Earlier observations
 
 | Date | Source | Observation |
