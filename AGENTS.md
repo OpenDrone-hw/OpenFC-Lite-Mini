@@ -116,10 +116,10 @@ exist here.
 
 ## Firmware
 
-[Betaflight](https://github.com/betaflight/betaflight). How to update:
-[opendrone.be/guides/flash](https://opendrone.be/guides/flash). Which builds boards shipped
-with: [opendrone.be/api/firmware.json](https://opendrone.be/api/firmware.json).
-The file: [README](README.md#firmware). Source, build and tests:
+Betaflight. What the FC ships with, the newest version tested, our file with its
+checksum and source, and how to update: [README](README.md#firmware), the one place.
+opendrone.be reads that table (`npm run sync:specs` in OpenDrone-Web), so keep
+its row names. Build and tests:
 [OPENDRONE.md](https://github.com/OpenDrone-hw/betaflight/blob/opendrone/2026.6/OPENDRONE.md).
 
 The LED pad is driven through Q6 (N-FET, 2.4k to 5 V), which inverts the signal,

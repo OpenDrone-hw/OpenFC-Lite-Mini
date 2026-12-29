@@ -50,13 +50,23 @@ and download `OpenFC-Lite-Mini-<rev>-schematic.pdf` from its assets.
 
 The FC runs Betaflight. INAV, ArduPilot and PX4 have no release for it.
 
-Which file to install and how to update: [opendrone.be/guides/flash](https://opendrone.be/guides/flash).
-Which build each FC shipped with: [opendrone.be/api/firmware.json](https://opendrone.be/api/firmware.json).
+| | |
+|---|---|
+| Firmware | [Betaflight](https://github.com/betaflight/betaflight) |
+| Ships with | 2026.12.0-alpha or 2026.6.3 |
+| Newest tested | 2026.6.3 |
+| Official release | None yet. [Betaflight has the FC](https://github.com/betaflight/config/pull/1284), but not in a stable version |
+| Our file | [2026.6.3](firmware/OpenFC-Lite-Mini-rev3.3_betaflight_2026.6.3-f5f05a4_cfg-673b338_OPENFC_LITE_MINI_RP2350A.uf2), for rev3.3 and rev3.4 |
+| SHA-256 | `d489c7a7f2aca037af8bce38565ba8daab54338bbd73aadcc2047e39e1eedf53` |
+| Source of 2026.6.3 | [Betaflight](https://github.com/OpenDrone-hw/betaflight/tree/f5f05a4fce3358e79d68fd35619918ed5afc10f5), [target](https://github.com/OpenDrone-hw/betaflight-config/tree/673b3380f19eb833f2eeee0a8f6fb16ae091eb24), [how it is built](https://github.com/OpenDrone-hw/betaflight/blob/opendrone/2026.6/OPENDRONE.md#build) |
+| Source of 2026.12.0-alpha | [Betaflight](https://github.com/betaflight/betaflight/tree/d593400a05a5e142c0f6f83cc45c237ef078c634), [target](https://github.com/OpenDrone-hw/betaflight-config/tree/a2b666618fdbd87c7de965a1d102bff0543a020a) |
+| Name in the CLI | `OPENFC_LITE_MINI_RP2350A` |
+| How to update | [opendrone.be/guides/flash](https://opendrone.be/guides/flash) |
 
-The same file is in [`firmware/`](firmware/), other builds in
-[`firmware/archive/`](firmware/archive/). Despite its name it is the build for both
-rev3.3 and rev3.4. How it is built:
-[OPENDRONE.md](https://github.com/OpenDrone-hw/betaflight/blob/opendrone/2026.6/OPENDRONE.md#build).
+Type `version` in the CLI tab to see what your FC runs. Use our file until a
+stable Betaflight has this FC.
+
+Other builds are in the [archive](firmware/archive/).
 
 ## Connectors
 
