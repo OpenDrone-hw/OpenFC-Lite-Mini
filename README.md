@@ -83,7 +83,8 @@ USB-C is on the right. TX and RX are named from the controller's side.
   Pin 6 reaches the `RX1` pad only through solder jumper JP1, open as shipped.
 
 The 10 V output (U8 pin 1 and the `10v` pad) is on as soon as the battery is
-connected, and off on USB power alone. Mode `USER1` in the Modes tab turns it off.
+connected, and off on USB power alone. With Betaflight 2026.6.3,
+mode `USER1` in the Modes tab turns it off.
 
 **Analog OSD**: Betaflight starts set up for a digital video system. In
 the OSD tab set Video Format to Auto, PAL or NTSC and save.
