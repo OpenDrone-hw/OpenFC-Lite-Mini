@@ -95,11 +95,7 @@ wire, and UART0 and UART1 cannot listen on their TX pin. A GPS then goes on
 `TX0` and `RX0`.
 
 These steps are for the build on [opendrone.be/guides/flash](https://opendrone.be/guides/flash).
-Type `version` in the CLI tab; if yours is another one, update. Known faults of
-older builds: [#86](https://github.com/OpenDrone-hw/OpenFC-Lite-Mini/issues/86)
-and OpenFC-Lite [#81](https://github.com/OpenDrone-hw/OpenFC-Lite/issues/81),
-[#124](https://github.com/OpenDrone-hw/OpenFC-Lite/issues/124). With
-2026.12.0-alpha the 10 V output is always on.
+Type `version` in the CLI tab; if yours is another one, update.
 
 ## Contributing
 
