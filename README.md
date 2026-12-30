@@ -83,7 +83,8 @@ USB-C is on the right. TX and RX are named from the controller's side.
   Pin 6 reaches the `RX1` pad only through solder jumper JP1, open as shipped.
 
 The 10 V output (U8 pin 1 and the `10v` pad) is on as soon as the battery is
-connected, and off on USB power alone. Mode `USER1` in the Modes tab turns it off.
+connected, and off on USB power alone. With Betaflight 2026.6.3,
+mode `USER1` in the Modes tab turns it off.
 
 **Analog OSD**: Betaflight starts set up for a digital video system. In
 the OSD tab set Video Format to Auto, PAL or NTSC and save.
@@ -95,11 +96,7 @@ wire, and UART0 and UART1 cannot listen on their TX pin. A GPS then goes on
 `TX0` and `RX0`.
 
 These steps are for the build on [opendrone.be/guides/flash](https://opendrone.be/guides/flash).
-Type `version` in the CLI tab; if yours is another one, update. Known faults of
-older builds: [#86](https://github.com/OpenDrone-hw/OpenFC-Lite-Mini/issues/86)
-and OpenFC-Lite [#81](https://github.com/OpenDrone-hw/OpenFC-Lite/issues/81),
-[#124](https://github.com/OpenDrone-hw/OpenFC-Lite/issues/124). With
-2026.12.0-alpha the 10 V output is always on.
+Type `version` in the CLI tab; if yours is another one, update.
 
 ## Contributing
 
