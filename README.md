@@ -48,7 +48,7 @@ and download `OpenFC-Lite-Mini-<rev>-schematic.pdf` from its assets.
 
 ## Firmware
 
-The FC runs Betaflight. INAV, ArduPilot and PX4 have no release for it.
+The FC runs Betaflight. INAV has a test version for it, see [Other firmware](#other-firmware).
 
 | | |
 |---|---|
@@ -67,6 +67,14 @@ Type `version` in the CLI tab to see what your FC runs. Use our file until a
 stable Betaflight has this FC.
 
 Other builds are in the [archive](firmware/archive/).
+
+### Other firmware
+
+| | |
+|---|---|
+| INAV | [Test version](https://github.com/iNavFlight/inav/pull/12236), no release yet. No analog OSD or bidirectional DShot. Check the gyro direction before you fly: [INAV's page](https://github.com/iNavFlight/inav/blob/next-10.1/docs/boards/OPENFC_LITE_MINI.md) |
+| ArduPilot | Not yet. [Support for the chip](https://github.com/ArduPilot/ardupilot/pull/32995) is in review |
+| PX4 | No, PX4 [does not support the chip](https://github.com/PX4/PX4-Autopilot/issues/24187) |
 
 ## Connectors
 
